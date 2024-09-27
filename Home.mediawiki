@@ -1,0 +1,101 @@
+= 🏠 Drinx - Cocktail Recipe Library - Wiki Home =
+
+== 📂 Project Overview  ==
+'''Drinx''', is a cocktail library disguised as a social media platform. Here, people can be inspired by a collection of recipes served by the community, Users can share their recipes and give feedback on creations shared by others. 
+
+===  ✨ Key Features === 
+* ''' 🔐 User Authentication ''': Users can sign up, log in, and manage their profiles.
+* ''' 🍸 Cocktail Creation''': Users can create, edit, and delete their cocktail recipes.
+* ''' 💬 Interaction''': Users can like and comment on cocktail recipes.
+* ''' 🛠️ Admin Dashboard''': Admins can manage users, badges, and content.
+* ''' 🏅 U🔑ser Badges & Ranks''': Users can earn badges and achieve ranks based on their activity.
+
+----
+
+== 🗃️ Project Structure ==
+The application follows the '''MVC (Model-View-Controller)''' design pattern and is organized as follows:
+
+<pre>
+/app
+├── /controllers         # Handles HTTP requests and routes
+├── /models              # Represents database entities (e.g., User, Cocktail, Badge)
+├── /services            # Contains business logic
+├── /repositories        # Data access layer, abstracts database operations
+├── /views               # Contains the HTML and PHP views for the user interface
+├── /config              # Configuration files for the application
+├── /helpers             # Utility functions and constants
+└── /uploads             # Stores user-uploaded files
+</pre>
+
+----
+
+== 🌳 Branching Strategy ==
+
+=== 🛤️ Branching Structure ===
+* '''master''': The stable production branch.
+* '''develop''': The branch where all features get merged before being released.
+* '''Feature branches''': Feature-specific branches, such as ''feature/login-page'' or ''feature/refactor-auth''.
+
+=== 🔄 Workflow ===
+We follow this branching structure:
+
+# **Starting a new feature**:
+* Always branch off ''develop''.
+* Use meaningful branch names like ''feature/user-authentication''.
+<pre>
+git checkout develop
+git pull origin develop
+git checkout -b feature/your-feature-name
+</pre>
+
+# **Committing changes**:
+Commit frequently and use clear commit messages:
+<pre>
+git commit -m "feat: added login functionality"
+</pre>
+
+# **Pushing changes**:
+<pre>
+git push origin feature/your-feature-name
+</pre>
+
+----
+
+== 🤝 Collaborating with Pull Requests ==
+We collaborate through '''Pull Requests (PRs)'''. This is how we ensure code quality and consistency.
+
+# **Opening a PR**:
+* Open a PR from your branch into the ''develop'' branch.
+* Add a meaningful title and description (e.g., "Added user login functionality").
+
+# **Code review**:
+* Check for any bugs or issues.
+* Ensure the code follows best practices.
+
+----
+
+== 📎 Documentation Links ==
+Here’s a quick navigation guide to the most important pages in our documentation:
+* [[Project Structure]]
+* [[Database Schema]]
+* [[Admin Features]]
+* [[Security & Session Management]]
+* [[API Documentation]]
+
+----
+
+== 🛡️ Security Considerations ==
+We've built several security measures into the platform:
+* '''Session Handling''': Sessions manage user authentication and maintain user state.
+* '''Password Encryption''': User passwords are encrypted using hashing algorithms.
+* '''Admin Access Control''': Only administrators can access sensitive site functions.
+
+----
+
+== 🛣️ Roadmap ==
+* '''Set up user profile and badge system''': In Progress
+* '''Create cocktail interaction (like/comment)''': Completed
+* '''Implement admin dashboard''': In Progress
+
+----
+
