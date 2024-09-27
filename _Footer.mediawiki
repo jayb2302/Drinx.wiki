@@ -1,0 +1,12 @@
+----
+== Quick Links ==
+* 🏠 [[Home]] - Overview of the project
+* 📁 [[Project Structure]] - Detailed breakdown of the directory structure
+* 🗄️ [[Database Schema]] - ER diagrams and relational models
+* 🔧 [[Admin Features]] - Documentation for admin-related tasks
+
+== Acknowledgments ==
+Special thanks to:
+* 🤖 [https://openai.com ChatGPT] for assistance with project structuring and guidance.
+
+''Last updated: {{CURRENTDAY}} {{CURRENTMONTHNAME}} {{CURRENTYEAR}}''
