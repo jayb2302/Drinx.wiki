@@ -9,4 +9,4 @@
 Special thanks to:
 * 🤖 [https://openai.com ChatGPT] for assistance with project structuring and guidance.
 
-''Last updated: {{CURRENTDAY}} {{CURRENTMONTHNAME}} {{CURRENTYEAR}}''
+''Last updated: September 28, 2024''
