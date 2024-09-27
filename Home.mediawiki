@@ -8,7 +8,7 @@
 * ''' 🍸 Cocktail Creation''': Users can create, edit, and delete their cocktail recipes.
 * ''' 💬 Interaction''': Users can like and comment on cocktail recipes.
 * ''' 🛠️ Admin Dashboard''': Admins can manage users, badges, and content.
-* ''' 🏅 U🔑ser Badges & Ranks''': Users can earn badges and achieve ranks based on their activity.
+* ''' 🏅 User Badges & Ranks''': Users can earn badges and achieve ranks based on their activity.
 
 ----
 
