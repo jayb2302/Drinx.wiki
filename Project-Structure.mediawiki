@@ -22,6 +22,8 @@ The '''/app''' directory houses the controllers, models, services, repositories,
 ├── /repositories        # Data access layer, abstracts database operations
 ├── /views               # Contains the HTML and PHP views for the user interface
 ├── /config              # Configuration files for the application
+├── /database
+│   └── /sql             # SQL-related files (schema, triggers, seed data)
 ├── /helpers             # Utility functions and constants
 └── /uploads             # Stores user-uploaded files
 </pre>
@@ -103,8 +105,17 @@ The configuration directory holds settings and configurations for the app, such 
 /app/config
 └── database.php             # Database connection configuration (e.g., PDO connection)
 </pre>
+=== 🗄️ 7. Database Directory ===
+Store all SQL-related files, including schema definitions, triggers, and seed data.
+<pre>
+/app/database
+├── /sql
+│   ├── schema.sql           # Initial database schema definition
+│   ├── triggers.sql         # SQL script for all database triggers (e.g., badge awarding triggers)
+│   └── seed_data.sql        # SQL script for populating initial test data (users, cocktails, badges)
+</pre>
 
-=== 🧰 7. Helpers ===
+=== 🧰 8. Helpers ===
 The helpers directory contains utility functions and global constants that can be used throughout the app.
 
 <pre>
@@ -128,5 +139,6 @@ All user-uploaded files, such as cocktail images or user profile pictures, are s
 * '''Repositories''': Handle data access operations (CRUD) for each entity.
 * '''Views''': Render the UI for the user to interact with.
 * '''Configuration''': Holds application settings like database connections.
+* '''Database''': SQL-related files (schema, triggers, seed data)
 * '''Helpers''': Contain utility functions and global constants.
 * '''Uploads''': Store user-uploaded files like images.
