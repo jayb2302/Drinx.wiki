@@ -6,9 +6,22 @@ The root directory contains the main entry point for the application, configurat
 <pre>
 /
 ├── README.md           # Main project README file
-├── index.php           # Entry point of the application
 ├── composer.json       # PHP dependencies managed by Composer
-└── /app                # Contains the core application logic
+├── /public             # Public-facing files (index.php, assets)
+├── /app                # Contains the core application logic
+├── /database           # Contains database schema, seed data, and triggers
+├── /uploads            # Stores user-uploaded files
+├── /routes             # Routing logic, if necessary
+</pre>
+
+== 🌐  /public Directory ==
+The '''/public''' directory contains the public-facing files such as index.php (the entry point) and assets like CSS, JavaScript, and images. This ensures that only public files are exposed to the web server.
+<pre>
+/public
+├── index.php           # Public entry point of the app, moved for security reasons
+├── /assets             # Public assets like CSS, JS, and images
+│   └── /css            # CSS stylesheets
+│   └── /js             # JavaScript files
 </pre>
 
 == 📂 /app Directory ==
@@ -105,17 +118,8 @@ The configuration directory holds settings and configurations for the app, such 
 /app/config
 └── database.php             # Database connection configuration (e.g., PDO connection)
 </pre>
-=== 🗄️ 7. Database Directory ===
-Store all SQL-related files, including schema definitions, triggers, and seed data.
-<pre>
-/app/database
-├── /sql
-│   ├── schema.sql           # Initial database schema definition
-│   ├── triggers.sql         # SQL script for all database triggers (e.g., badge awarding triggers)
-│   └── seed_data.sql        # SQL script for populating initial test data (users, cocktails, badges)
-</pre>
 
-=== 🧰 8. Helpers ===
+=== 🧰 7. Helpers ===
 The helpers directory contains utility functions and global constants that can be used throughout the app.
 
 <pre>
@@ -123,7 +127,19 @@ The helpers directory contains utility functions and global constants that can b
 └── constants.php            # Define global constants (e.g., app settings, URLs)
 </pre>
 
-=== 📤 8. Uploads ===
+=== 🗄️ 8. Database Directory ===
+Store all SQL-related files, including schema definitions, triggers, and seed data.
+<pre>
+/database
+├── /sql
+│   ├── schema.sql           # Initial database schema definition
+│   ├── triggers.sql         # SQL script for all database triggers (e.g., badge awarding triggers)
+│   └── seed_data.sql        # SQL script for populating initial test data (users, cocktails, badges)
+</pre>
+
+
+
+=== 📤 9. Uploads ===
 All user-uploaded files, such as cocktail images or user profile pictures, are stored in the uploads directory.
 
 <pre>
