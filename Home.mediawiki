@@ -16,15 +16,14 @@
 The application follows the '''MVC (Model-View-Controller)''' design pattern and is organized as follows:
 
 <pre>
-/app
-├── /controllers         # Handles HTTP requests and routes
-├── /models              # Represents database entities (e.g., User, Cocktail, Badge)
-├── /services            # Contains business logic
-├── /repositories        # Data access layer, abstracts database operations
-├── /views               # Contains the HTML and PHP views for the user interface
-├── /config              # Configuration files for the application
-├── /helpers             # Utility functions and constants
-└── /uploads             # Stores user-uploaded files
+/
+├── README.md           # Main project README file
+├── composer.json       # PHP dependencies managed by Composer
+├── /public             # Public-facing files (index.php, assets)
+├── /app                # Contains the core application logic
+├── /database           # Contains database schema, seed data, and triggers
+├── /uploads            # Stores user-uploaded files
+├── /routes             # Routing logic, if necessary
 </pre>
 
 ----
