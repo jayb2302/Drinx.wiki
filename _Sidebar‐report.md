@@ -1,36 +1,40 @@
-<details>
-<summary><strong>Report</strong></summary>
-
-- [Introduction](Report-Introduction)
-- [Problem Description](Report-Problem-Description)
-- [Problem Definition](Report-Problem-Definition)
-- [Delimitations](Report-Delimitations)
-- [MoSCoW](Report-MoSCoW)
-- [Collaboration](Report-Collaboration)
+# Sidebar
 
 <details>
-<summary><strong>Database</strong></summary>
+  <summary>Report</summary>
 
-  - [Entity Relation Diagram](Report-Database-Entity-Relation-Diagram)
-  - [Relational Database Model](Report-Database-Relational-Database-Model)
-  - [Database Schema](Report-Database-Schema)
-  - [Seed Data](Report-Database-Seed-Data)
-  - [Triggers](Report-Database-Triggers)
+  - [Introduction](./Report-Introduction)
+  - [Problem Description](./Report-Problem-Description)
+  - [Problem Definition](./Report-Problem-Definition)
+  - [Delimitations](./Report-Delimitations)
+  - [MoSCoW](./Report-MoSCoW)
+  - [Collaboration](./Report-Collaboration)
+  
+  <details>
+    <summary>Database</summary>
 
-</details>
+    - [Database Description](./Report-Database-Description)
+    - [Entity Relation Diagram](./Report-Database-Entity-Relation-Diagram)
+    - [Relational Data Model](./Report-Database-Relational-Data-Model)
+    - [Advanced SQL Queries](./Report-Database-Advanced-SQL-Queries)
+    - [Database Integration Code Snippets](./Report-Database-Integration)
+    - [Database Design Considerations](./Report-Database-Design-Considerations)
+  
+  </details>
+  
+  <details>
+    <summary>Development</summary>
 
-<details>
-<summary><strong>Development</strong></summary>
+    - [Site-map](./Report-Development-Site-map)
+    - [Architecture](./Report-Development-Architecture)
+    - [Flowchart](./Report-Development-Flowchart)
+    - [Technical Details](./Report-Development-Technical-Details)
+    - [Session Handling](./Report-Development-Session-Handling)
+    - [Security](./Report-Development-Security)
+    - [OOP and Classes](./Report-Development-OOP-Classes)
+  
+  </details>
 
-  - [MVC Design Pattern](Report-Development-MVC-Design-Pattern)
-  - [Classes](Report-Development-Classes)
-  - [OOP](Report-Development-OOP)
-  - [Routing](Report-Development-Routing)
-
-</details>
-
-- [Security](Report-Security)
-- [Deployment](Report-Deployment)
-- [Conclusion](Report-Conclusion)
+  - [Conclusion](./Report-Conclusion)
 
 </details>
