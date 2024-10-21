@@ -1,38 +1,41 @@
 <details>
-  <summary>Report</summary>
+<summary><strong>Report</strong></summary>
 
-  - [Introduction](./Report-Introduction)
-  - [Problem Description](./Report-Problem-Description)
-  - [Problem Definition](./Report-Problem-Definition)
-  - [Delimitations](./Report-Delimitations)
-  - [MoSCoW](./Report-MoSCoW)
-  - [Collaboration](./Report-Collaboration)
-  
-  <details>
-    <summary>Database</summary>
+  - [Introduction](Report-Introduction)
+  - [Problem Description](Report-Problem-Description)
+  - [Problem Definition](Report-Problem-Definition)
+  - [Delimitations](Report-Delimitations)
+  - [MoSCoW](Report-MoSCoW)  ≈500 Characters 
+<br>
+<details>
+<summary><strong>Database</strong></summary> ≈3800 Characters Total
 
-    - [Database Description](./Report-Database-Description)
-    - [Entity Relation Diagram](./Report-Database-Entity-Relation-Diagram)
-    - [Relational Data Model](./Report-Database-Relational-Data-Model)
-    - [Advanced SQL Queries](./Report-Database-Advanced-SQL-Queries)
-    - [Database Integration Code Snippets](./Report-Database-Integration)
-    - [Database Design Considerations](./Report-Database-Design-Considerations)
-  
-  </details>
-  
-  <details>
-    <summary>Development</summary>
+  - [Entity Relation Diagram](Report-Database-Entity-Relation-Diagram) ≈600 Characters
+  - [Relational Database Model](Report-Database-Relational-Database-Model) ≈1000 Characters
+  - [Database Schema](Report-Database-Schema) ≈800 Characters
+  - [Seed Data](Report-Database-Seed-Data) ≈400 Characters
+  - [Triggers](Report-Database-Triggers) ≈500 Characters
+  - [Design Considerations](Report-Database-Design-Considerations) ≈500 Characters
 
-    - [Site-map](./Report-Development-Site-map)
-    - [Architecture](./Report-Development-Architecture)
-    - [Flowchart](./Report-Development-Flowchart)
-    - [Technical Details](./Report-Development-Technical-Details)
-    - [Session Handling](./Report-Development-Session-Handling)
-    - [Security](./Report-Development-Security)
-    - [OOP and Classes](./Report-Development-OOP-Classes)
-  
-  </details>
+</details>
 
-  - [Conclusion](./Report-Conclusion)
+<details>
+<summary><strong>Development</strong></summary> ≈3800 Characters Total
+
+  - [Site-map](./Report-Development-Site-map) ≈500 Characters
+  - [MVC Design Pattern](Report-Development-MVC-Design-Pattern) ≈500 Characters
+  - [Classes](Report-Development-Classes) ≈400 Characters
+  - [Routing](Report-Development-Routing) ≈400 Characters
+  - [Session Handling](Report-Development-Session-Handling) ≈1000 Characters - technical examples
+  - [Create Cocktail](Report-Development-Create-Cocktail) ≈1000 Characters - technical examples
+
+</details>
+
+ [Security](Report-Security) ≈700 Characters
+<br>
+ [Deployment](Report-Deployment) ≈700 Characters
+<br>
+
+[Conclusion](Report-Conclusion) ≈500 Characters
 
 </details>
