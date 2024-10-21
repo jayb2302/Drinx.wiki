@@ -1,5 +1,3 @@
-# Sidebar
-
 <details>
   <summary>Report</summary>
 
