@@ -18,12 +18,11 @@ The application follows the '''MVC (Model-View-Controller)''' design pattern and
 <pre>
 /
 ├── README.md           # Main project README file
-├── composer.json       # PHP dependencies managed by Composer
-├── /public             # Public-facing files (index.php, assets)
 ├── /app                # Contains the core application logic
 ├── /database           # Contains database schema, seed data, and triggers
-├── /uploads            # Stores user-uploaded files
-├── /routes             # Routing logic, if necessary
+├── /public             # Public-facing files (index.php, assets)
+├── router.php          # Central routing file that handles incoming requests
+├── routes.php          # Defines route mappings and their corresponding controllers/actions
 </pre>
 
 ----
