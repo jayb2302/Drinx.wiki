@@ -1,4 +1,4 @@
-= 🏠 Drinx - Cocktail Recipe Library - Documentation =
+= 🏠 Drinx - Introduction =
 
 == 📂 Project Overview  ==
 '''Drinx''', is a cocktail library disguised as a social media platform. Here, people can be inspired by a collection of recipes served by the community, Users can share their recipes and give feedback on creations shared by others. 
