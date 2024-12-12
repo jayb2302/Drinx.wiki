@@ -1,0 +1,147 @@
+= 🔒 Security =
+
+== SQL injection ==
+
+
+== Wildcard Abuse ==
+To enure that security of Drinx, we did an informal testing with the help of a backend developer specializing in cybersecurity.
+While it was not a formal penetration test, this process simulated attacks to identify potential vulnerabilities in the system.
+
+=== Vulnerability Test ===
+During the testing, he identified a critical flaw in the search functionality by inputting unexpected data patterns, such as `%%%`. By visiting [https://drinx.info/search?query=%25%25%25 Example Vulnerability Test], he was able to access sensitive data that should have been restricted.
+
+The exposed data was showing:
+* Personal details of 5 users.
+* The full list of cocktail records from the database.
+
+==== Fixing the Issue ====
+To deal with the vulnerability, we added input sanitization to all search functionalities. Any data entered by users is cleaned up and doesn’t cause issues or expose sensitive information.
+
+We created a helper method `sanitizeQuery` to process all search inputs before using them in the application. What it does?:
+* Removes unnecessary spaces using `trim()`.
+* Strips out any HTML or JavaScript with `strip_tags()` to block potential exploits.
+* Escapes special characters using `htmlspecialchars()` to prevent them from being misused in SQL queries.
+* Limits input length to a default of 100 characters to stop overly long inputs.
+
+<pre>
+  function sanitizeQuery($query, $maxLength = 100) {
+    $sanitized = trim($query);
+    $sanitized = strip_tags($sanitized);
+    $sanitized = htmlspecialchars($sanitized, ENT_QUOTES, 'UTF-8');
+
+    if (strlen($sanitized) > $maxLength) {
+        $sanitized = substr($sanitized, 0, $maxLength);
+    }
+
+    return $sanitized;
+  }
+</pre>
+
+==== Controller Updates ====
+We added the `sanitizeQuery` function to all search-related methods in the controllers. 
+'''SearchController:'''
+<pre>
+public function search() {
+    $query = $_GET['query'] ?? '';
+    $sanitizedQuery = sanitizeQuery($query);
+
+    // Fetch results using sanitized query
+    $users = $this->userService->searchUsers($sanitizedQuery);
+    $cocktails = $this->cocktailService->searchCocktails($sanitizedQuery);
+
+    header('Content-Type: application/json');
+    echo json_encode(['users' => $users, 'cocktails' => $cocktails]);
+}
+</pre>
+
+==== Database Query Sanitization ====
+In addition to sanitizing inputs, we updated the `CocktailService` to escape wildcard characters (`%`, `_`) in SQL queries. It prevents users from using unintended wildcards.
+
+<pre>
+public function searchCocktails($query) {
+    $sanitizedQuery = str_replace(['%', '_'], ['\%', '\_'], $query);
+
+    $stmt = $this->db->prepare("
+        SELECT cocktail_id, title, image, description, created_at
+        FROM cocktails
+        WHERE title LIKE :query
+    ");
+    $stmt->bindParam(':query', '%' . $sanitizedQuery . '%', PDO::PARAM_STR);
+    $stmt->execute();
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+</pre>
+
+== Cross-site scripting XXS ==
+
+== Security Enhancements ==
+To protect the application further:
+* '''CSRF Tokens:''' CSRF protection is implemented by including a unique token in every form and AJAX request. Here's how it's used:
+**Token Generation**: A unique token is generated and stored in the user's session.
+**Form Inclusion**: Each form includes a hidden input field with the CSRF token:
+    <pre>
+    <form action="/login" method="POST">
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? ''); ?>" />
+        <!-- Other form fields -->
+    </form>
+    </pre>
+*Validation on Submission: When the form is submitted, the server retrieves the CSRF token from the form and compares it to the session-stored token. If the tokens do not match, the request is rejected.
+<pre>
+  public function authenticate()
+   {
+       if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+           $csrfToken = $_POST['csrf_token'] ?? '';
+           if (!validateCsrfToken($csrfToken)) {
+               $_SESSION['error'] = "Invalid CSRF token.";
+               header("Location: /login");
+               exit();
+           }
+           // Proceed with form processing
+       }
+   }
+</pre>
+*AJAX Requests: CSRF tokens are dynamically included in AJAX requests, either in the headers or as part of the data payload:
+<pre>
+  $.ajax({
+      url: "/admin/ingredients/create",
+      method: "POST",
+      headers: {
+          "X-CSRF-TOKEN": csrfToken,
+      },
+      data: JSON.stringify({ ingredient_name: ingredientName, csrf_token: csrfToken }),
+      success: function (response) {
+          console.log(response.message);
+      },
+      error: function (xhr) {
+           console.error("Error:", xhr.responseText);
+      }
+  });
+</pre>
+*Dynamic Updates Tokens are updated dynamically when needed, and all input fields in the application are updated to reflect the latest token:
+<pre>
+  function updateCsrfToken(newToken) {
+      if (newToken) {
+          document.querySelector('meta[name="csrf-token"]').setAttribute('content', newToken);
+          document.querySelectorAll('input[name="csrf_token"]').forEach(input => {
+              input.value = newToken;
+          });
+      }
+  }
+</pre>
+
+* '''Input Validation:''' All inputs are sanitized and checked to stop SQL injection and cross-site scripting (XSS) attacks.
+* '''Error Handling:''' Error messages shown to users are designed not to reveal sensitive system information.
+* '''HTTPS Enforcement:''' The app enforces encrypted connections, keeping all data between the user and server safe.
+
+These updates make the app more secure and ensure that user data stays protected.
+
+= 🔄 Session Management =
+...
+
+We use PHP’s built-in session management, and added extra settings to make them more secure:
+* '''Session cookies:''' Set to HTTP-only and use the `Secure` and `SameSite` flags to prevent them from being stolen or misused.
+* '''Timeouts:''' Sessions expire after a set period of inactivity to reduce risks.
+
+## Sessions
+
