@@ -6,7 +6,7 @@
 ===  ✨ Key Features === 
 * ''' 🔐 User Authentication ''': Users can sign up, log in, and manage their profiles.
 * ''' 🍸 Cocktail Creation''': Users can create, edit, and delete their cocktail recipes.
-* ''' 💬 Interaction''': Users can like and comment on cocktail recipes.
+* ''' 💬 Interaction''': Users can like and comment on cocktail recipes and follow other users.
 * ''' 🛠️ Admin Dashboard''': Admins can manage users, badges, and content.
 * ''' 🏅 User Badges & Ranks''': Users can earn badges and achieve ranks based on their activity.
 
@@ -75,15 +75,12 @@ We collaborate through '''Pull Requests (PRs)'''. This is how we ensure code qua
 == 📎 Documentation Links ==
 Here’s a quick navigation guide to the most important pages in our documentation:
 * [[Project Structure]]
-* [[Database Schema]]
+* [[Database]]
 * [[Site-map]]
 * [[Flowchart]]
 * [[Admin Features]]
 * [[Security & Session Management]]
 * [[Architecture]]
-
-
-
 ----
 
 == 🛡️ Security Considerations ==
