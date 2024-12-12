@@ -1,4 +1,8 @@
-#Er-Diagram
+# Er-Diagram
+## Considerations 
 
-#RDM 
+# RDM 
 
+# Schema
+## Triggers
+## Procedures
