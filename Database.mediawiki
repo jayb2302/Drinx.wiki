@@ -1,1 +1,4 @@
-Upon outlining the project, we conducted preliminary tests with a basic Relational Data Model to identify potential challenges. However, we soon realized the need to restart with a structured approach. This led to aligning our existing RDM with an Entity Relation diagram, which posed challenges due to the interpretive nature of a social media platform like Drinx. We focused on defining core features to actualize within our timeframe, and some adjustments were made as the project progressed.
+#Er-Diagram
+
+#RDM 
+
