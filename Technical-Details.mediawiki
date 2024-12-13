@@ -1,6 +1,5 @@
-=== Auto-Tagging Feature ===
+= Auto-Tagging Feature =
 
-==== What It Does ====
 The auto-tagging feature automatically assigns tags to cocktail recipes based on their ingredients. This ensures consistent and meaningful tagging without requiring users to select tags manually.
 
 * Every ingredient in the database is linked to a tag.
@@ -134,4 +133,4 @@ The auto-tagging feature streamlines the process for both users and admins:
 
 By automating this process, the system ensures a cleaner, more reliable tagging experience for everyone.
 
-== Something ==
+= Something =
