@@ -9,8 +9,6 @@ The auto-tagging feature automatically assigns tags to cocktail recipes based on
 
 This prevents users from applying arbitrary tags and maintains an organized tagging process.
 
-==== How It Works ====
-
 ===== Adding a New Ingredient =====
 When a user adds an ingredient:
 # The system checks if the ingredient already exists in the database.
@@ -129,7 +127,6 @@ The subquery retrieves the `tag_id`for the 'Uncategorized' tag. If the condition
 
 The trigger ensures that whenever a tag is assigned to an ingredient, the 'Uncategorized' tag is remove to prevent dublicate or conflicting tags and maintining a clean and organized database. When the admin assigns a proper tag to an ingredient, the system automatically updates the records to reflect the change and removes the placeholder tag.
 
-==== Why It Matters ====
 The auto-tagging feature streamlines the process for both users and admins:
 * Users can focus on creating recipes without worrying about tags.
 * Tags stay consistent and meaningful since they are tied to ingredients.
