@@ -202,5 +202,4 @@ We use PHP’s built-in session management, and added extra settings to make the
 * '''Session cookies:''' Set to HTTP-only and use the `Secure` and `SameSite` flags to prevent them from being stolen or misused.
 * '''Timeouts:''' Sessions expire after a set period of inactivity to reduce risks.
 
-## Sessions
 
