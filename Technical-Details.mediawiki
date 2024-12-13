@@ -8,7 +8,7 @@ The auto-tagging feature automatically assigns tags to cocktail recipes based on
 
 This prevents users from applying arbitrary tags and maintains an organized tagging process.
 
-===== Adding a New Ingredient =====
+== Adding a New Ingredient ==
 When a user adds an ingredient:
 # The system checks if the ingredient already exists in the database.
 # If the ingredient doesn’t exist:
@@ -59,7 +59,7 @@ If the ingredient already exists, the procedure checks wheter the imgrediemt is 
 
 Using the `DELIMITER $$`and `Delimiter ;`statements is neccesary to change the default statement delimiter in MySQL and allows the procedure definition to have multiple statements seperated by semicolons. Doing that we ensure that the whole procedure gets treated as a single executable unit.
 
-===== Auto-Tagging Cocktails =====
+== Auto-Tagging Cocktails ==
 When a cocktail recipe is created or updated:
 # The system checks the ingredients in the recipe.
 # Tags associated with the ingredients are automatically assigned to the cocktail.
@@ -99,7 +99,7 @@ If there is no matching record found in the `cocktail_tags` table. the trigger p
 
 The trigger ensures that whenever a specified event happens, the relevant `cocktail_id`and `tag_id`associations are logged and maintained int the `cocktai_tags`table, preventing any duplicate entries.
 
-===== Removing the "Uncategorized" Tag =====
+== Removing the "Uncategorized" Tag ==
 Once an admin assigns the correct tag to an ingredient:
 # The "Uncategorized" tag is automatically removed from the ingredient.
 # This keeps the database clean and avoids redundant tags.
