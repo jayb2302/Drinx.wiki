@@ -80,7 +80,7 @@ Here’s a quick navigation guide to the most important pages in our documentati
 * [[Flowchart]]
 * [[Admin Features]]
 * [[Security & Session Management]]
-* [[Architecture]]
+* [[Design Architecture]]
 ----
 
 == 🛡️ Security Considerations ==
