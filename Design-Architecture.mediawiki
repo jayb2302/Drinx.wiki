@@ -40,9 +40,8 @@ place, ensuring quick access and smooth operations.
 ├── /routes             # Maps application flows
 </pre>
 
-=== 🌐 /public Directory ===
-The '''/public''' directory contains all public-facing files, including the main entry point (`index.php`), 
-assets like CSS, JavaScript, images, and user uploads. Only files intended for public access are exposed to the web server, enhancing security by keeping core application logic hidden.
+=== 🍹 The Bar Front: /public Directory ===
+Just like the bar front, The '''/public''' directory is the user-facing side. It serves up everything user interacts with, while keeping the backend operation hidden, much like the secret recipe stays behind the counter.
 
 <pre>
 /public
