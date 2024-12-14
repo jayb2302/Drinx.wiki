@@ -74,14 +74,12 @@ We collaborate through '''Pull Requests (PRs)'''. This is how we ensure code qua
 
 == 📎 Documentation Links ==
 Here’s a quick navigation guide to the most important pages in our documentation:
-* [[Project Structure]]
+* [[Design Architecture]]
 * [[Database]]
 * [[Site-map]]
 * [[Flowchart]]
 * [[Admin Features]]
 * [[Security & Session Management]]
-* [[Design Architecture]]
-----
 
 == 🛡️ Security Considerations ==
 We've built several security measures into the platform:
