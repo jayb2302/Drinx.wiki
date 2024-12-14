@@ -1,0 +1,1 @@
+![Drinx Sitemap](images/ArchitectureDiagram.png)
