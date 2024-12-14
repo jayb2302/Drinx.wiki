@@ -1,5 +1,0 @@
-- [Home](Home)
-- [Database](Database)
-- [Design Architecture](Design-Architecture)
-- [Technical Details](Technical-Details)
-- [Security & Session Management](Security-&-Session-Management)
