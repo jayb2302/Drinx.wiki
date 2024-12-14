@@ -1,68 +1,137 @@
-= 🏗️ Drinx - Project Structure =
+= 🏗️ Project Architecture =
 
-== 🌳 Root Directory ==
-The root directory contains the main entry point for the application, configuration files, and the core '''app''' directory where the MVC + Repository structure is implemented.
+== 🥂 Shaking Up Drinx ==
 
+Just like making a cocktail, building Drinx requirs thoguhtfulness and precision. Every Layer of the app, 
+like every ingredient in a drink, plays a specific role perfectly. A solid base, the right ballance, and a clean finish 
+are all crucial to create something scalable, maintainable and enjoyable.
+
+=== ⭐️ The Base: MVC Pattern ===
+The base of any good cocktail is its main ingredient, and for Drinx, it is the MVC Pattern:
+    * ‘’‘Models’’’ begin the core ingredient, define the sructure of the data and how the app interacts with it.
+    * ‘’‘Views’’’ begin the garnish, precenting the app's output in a polished, user-friendly way.
+    * ‘’‘Controllers’’’ is the mixologist, taking requests and directing them to the appropriate logic.
+
+Each part of the web application has a clear and focused role, making the system organized and easy to expand.
+
+=== 🛠️ The Balance: Repository Pattern. ===
+
+A great cocktail depends on balance. The Repostiory Pattern provides that balance. It handles database 
+interactions, ensuring Controllers and Services focus on their own roles. Repositories keep the data flow clean and consistent,
+making it easier to test and maintain.
+
+
+=== 🤝 The Shaker: Service Layer ===
+
+The Service Layer is the shaker of Drinx, blending everything together. Services handle the business logic, and manage 
+complex processes while Contollers focus on routing and Views focus on presentation. This modularity ensures that new features can 
+be added without unneccessary complexity.
+
+=== 🌳 The Setup: Root Directory ===
+A bartender's workspace must be well-organized, and so is the root directory of Drinx. Each part its
+place, ensuring quick access and smooth operations.
 <pre>
 /
-├── README.md           # Main project README file
-├── composer.json       # PHP dependencies managed by Composer
-├── /public             # Public-facing files (index.php, assets)
-├── /app                # Contains the core application logic
-├── /database           # Contains database schema, seed data, and triggers
-├── /uploads            # Stores user-uploaded files
-├── /routes             # Routing logic, if necessary
+├── README.md           # Main instructions
+├── /public             # Public-facing files and assets
+├── /app                # Core logic (Controllers, Models, Services, etc.)
+├── /database           # SQL files, schema, seed data, procedures, triggers and views.
+├── /router             # Handles requests
+├── /routes             # Maps application flows
 </pre>
 
-== 🌐  /public Directory ==
-The '''/public''' directory contains the public-facing files such as index.php (the entry point) and assets like CSS, JavaScript, and images. This ensures that only public files are exposed to the web server.
+=== 🌐 /public Directory ===
+The '''/public''' directory contains all public-facing files, including the main entry point (`index.php`), 
+assets like CSS, JavaScript, images, and user uploads. Only files intended for public access are exposed to the web server, enhancing security by keeping core application logic hidden.
+
 <pre>
 /public
-├── index.php           # Public entry point of the app, moved for security reasons
-├── /assets             # Public assets like CSS, JS, and images
-│   └── /css            # CSS stylesheets
-│   └── /js             # JavaScript files
+├── README.md               # Notes for the public directory
+├── index.php               # Public entry point of the application
+├── logout.php              # Handles user logout functionality
+├── /assets                 # Public assets like brand resources, styles, scripts, and sounds
+│   ├── /brand              # Brand-related files (logos, icons, etc.)
+│   ├── /css                # Stylesheets for pages and components
+│   │   ├── /components     # Modular component-specific styles
+│   │   ├── /pages          # Page-specific styles
+│   │   └── style.css       # General/global styles for the application
+│   ├── /js                 # JavaScript files
+│   │   ├── main.js         # Main JavaScript logic for the application
+│   │   ├── /modules        # Additional modular JS files
+│   └── /sounds             # Audio files used in the application
+├── /uploads                # Directory for user-uploaded files
+│   ├── /cocktails         # Uploaded cocktail images
+│   └── /users             # Uploaded user profile pictures
 </pre>
 
+* The '''/public/assets''' folder organizes all static files:
+  - CSS for both components and pages.
+  - JavaScript for interactive elements and functionality.
+  - Brand assets, such as logos and images.
+  - Sounds to make fun and annoying user experience.
+* The '''/uploads''': User-generated content:
+  - '''/cocktails''': Images uploaded for cocktail recipes.
+  - '''/users''': Profile pictures from users.
+* The '''index.php''' is the main entry point for routing and serving public pages.
+* The '''logout.php''' file provides functionality to securely log users out of the system.
+
+By isolating these public files from core logic, the architecture ensures a secure and modular structure.
+
 == 📂 /app Directory ==
-The '''/app''' directory houses the controllers, models, services, repositories, and views following the '''MVC + Repository''' design pattern.
+The '''/app''' directory is the heart, that housing all logic for handling requests, processing data 
+and rendering views.
 
 <pre>
 /app
+├── /config              # Configuration files
 ├── /controllers         # Handles HTTP requests and routes
-├── /models              # Represents database entities (e.g., User, Cocktail, Badge)
-├── /services            # Contains business logic
-├── /repositories        # Data access layer, abstracts database operations
-├── /views               # Contains the HTML and PHP views for the user interface
-├── /config              # Configuration files for the application
-├── /database
-│   └── /sql             # SQL-related files (schema, triggers, seed data)
 ├── /helpers             # Utility functions and constants
-└── /uploads             # Stores user-uploaded files
+├── /models              # Database entities (e.g., User, Cocktail, Badge)
+├── /repositories        # Data access layer, abstracts database operations
+├── /services            # Contains business logic
+├── /views               # Contains the HTML and PHP views for the user interface 
+├── /database
+│   └── /sql             # SQL files: (schema, seed data, procedures, triggers, views)
 </pre>
 
 === 🎮 1. Controllers  ===
 ''"Design Pattern: MVC"''<br />
-The controllers handle HTTP requests and route the requests to the appropriate service.
+Controllers handle HTTP requests, process logic and connect with services or views.
 
 <pre>
 /app/controllers
-├── AuthController.php        # Handles user authentication (login, register, logout)
-├── CocktailController.php    # Manages actions for cocktails (add, edit, delete)
-├── CommentController.php    # Manages actions for cocktails (add, edit, delete)
-├── LikeController.php    # Manages actions for cocktails (add, edit, delete)
-└── UserController.php        # Manages user profile and settings actions
+├── AdminController.php      # Admin-related actions (manage users, badges, etc.)
+├── AuthController.php       # User authentication (login, register, logout)
+├── BaseController.php       # Functionality for all controllers
+├── CocktailController.php   # Cocktail-related actions (add, edit, delete)
+├── CommentController.php    # Comment-related actions
+├── HomeController.php       # Logic for the homepage
+├── IngredientController.php # Ingredient-related actions
+├── LikeController.php       # Like-related actions
+├── SearchController.php     # Search functionality
+├── StepController.php       # Step-related actions for recipes
+├── TagController.php        # Tag-related actions
+└── UserController.php       # User profiles and settings
 </pre>
 
 === 🧬 2. Models ===
 ''"Design Pattern: MVC"''<br />
-The models represent database entities (users, cocktails, badges).
+The models represent database entities.
 
 <pre>
 /app/models
-├── User.php                 # User entity (e.g., id, email, password, profile info)
-├── Cocktail.php             # Cocktail entity (e.g., id, title, ingredients)
-└── Badge.php                # Badge entity (e.g., id, badge name, description)
+├── Badge.php                # Badges awarded to users
+├── Cocktail.php             # Cocktail recipes
+├── Comment.php              # Comments on cocktails
+├── Ingredient.php           # Ingredients used in recipes
+├── Like.php                 # Likes on cocktails
+├── Platform.php             # Supported social platforms
+├── SocialLink.php           # User social links
+├── Step.php                 # Steps in cocktail recipes
+├── Tag.php                  # Tags for categorizing cocktails
+├── User.php                 # User profiles
+├── UserActivity.php         # Tracks user activity
+└── README.md                # Documentation
 </pre>
 
 === 🛠️ 3. Services ===
@@ -70,53 +139,93 @@ The service layer contains the business logic of the application. It processes r
 
 <pre>
 /app/services
-├── AuthService.php          # Handles authentication logic (e.g., login, register, validate user)
-├── CocktailService.php      # Handles business logic related to cocktail management
-└── UserService.php          # Manages business logic for users (profile, badges, etc.)
+├── AdminService.php         # Admin features
+├── AuthService.php          # User authentication
+├── BadgeService.php         # Badge logic
+├── CocktailService.php      # Cocktail management
+├── CommentService.php       # Comment operations
+├── ImageService.php         # Image uploads and handling
+├── IngredientService.php    # Ingredient operations
+├── LikeService.php          # Like management
+├── SocialLinkService.php    # Social link management
+├── StepService.php          # Recipe steps
+├── TagService.php           # Tags for cocktails
+├── UnitService.php          # Unit conversions
+├── UserService.php          # User profiles and activity
+└── README.md                # Documentation
 </pre>
 
 === 📦 4. Repositories ===
-''"Design Pattern: Repository "''<br />
-The repository layer handles all data access operations. It interacts with the database and abstracts CRUD operations, ensuring controllers and services don’t need to handle direct database queries.
+Repositories manage data access by interacting with the database to perform CRUD operations.This allows controllers and services to focus on their specific tasks without dealing directly with database queries.
 
 <pre>
 /app/repositories
-├── UserRepository.php       # Handles CRUD operations for user data
-├── CocktailRepository.php   # Handles CRUD operations for cocktail data
-└── BadgeRepository.php      # Handles CRUD operations for badge data
+├── BadgeRepository.php      # Badge data
+├── CategoryRepository.php   # Cocktail categories
+├── CocktailRepository.php   # Cocktail data
+├── CommentRepository.php    # Comments
+├── DifficultyRepository.php # Recipe difficulty levels
+├── IngredientRepository.php # Ingredients
+├── LikeRepository.php       # Likes
+├── SocialLinkRepository.php # Social links
+├── StepRepository.php       # Recipe steps
+├── TagRepository.php        # Tags
+├── UnitRepository.php       # Units
+├── UserRepository.php       # Users
+└── README.md                # Documentation
 </pre>
 
 === 👁️ 5. Views ===
 ''"Design Pattern: MVC"''<br />
-The views are responsible for rendering the user interface (UI).
+Views render the user interface (UI)
 
 <pre>
 /app/views
-├── /layout                  # Reusable layout components (header, footer)
-│   ├── header.php           # Site header (e.g., navigation)
-│   └── footer.php           # Site footer
-├── /auth                    # Authentication views
-│   ├── login.php            # Login page
-│   └── register.php         # Registration page
-├── /cocktails               # Cocktail-related views
-│   ├── index.php            # List of cocktails
-│   ├── view.php             # Cocktail details page
-│   └── add.php              # Form to add new cocktails
-├── /admin                   # Admin-related views
-│   ├── dashboard.php        # Admin dashboard main page
-│   ├── manage_users.php     # Admin view to manage users
-│   └── manage_badges.php    # Form to add new cocktails
-└── /user                    # User profile views
-    ├── profile.php          # User profile page
-    └── settings.php         # User settings page
+├── 404.php                     # Error page
+├── home.php                    # Homepage
+├── about
+│   └── about.php               # About page
+├── admin
+│   ├── dashboard.php           # Admin dashboard
+│   ├── manage_badges.php       # Badges
+│   ├── manage_ingredients.php  # Ingredients
+│   ├── manage_tags.php         # Tags
+│   ├── manage_users.php        # Users
+│   ├── sticky_cocktail.php     # Featured cocktails
+│   └── tag_form.php            # Add/edit tags
+├── auth
+│   ├── login.php               # Login page
+│   └── register.php            # Registration page
+├── cocktails
+│   ├── categories.php          # Categories
+│   ├── comment_section.php     # Comments
+│   ├── form.php                # Cocktail add/edit form
+│   ├── index.php               # List of cocktails
+│   ├── random.php              # Random cocktail
+│   ├── sorting.php             # Sorting options
+│   ├── tag_section.php         # Tags filter
+│   ├── tags_categories.php     # Tags and categories
+│   └── view.php                # Cocktail details
+├── layout
+│   ├── control_panel.php       # User control panel
+│   ├── footer.php              # Footer
+│   ├── head.php                # HTML head
+│   └── header.php              # Header/navigation
+└── user
+    ├── form.php                # User form
+    ├── profile.php             # User profile
+    └── settings.php            # User settings
 </pre>
 
+
 === ⚙️ 6. Configuration Files ===
-The configuration directory holds settings and configurations for the app, such as database connection settings.
+Stores app settings and initialization files
 
 <pre>
 /app/config
-└── database.php             # Database connection configuration (e.g., PDO connection)
+├── database.php             # Database connection
+├── dependencies.php         # Dependency injection
+└── README.md                # Documentation
 </pre>
 
 === 🧰 7. Helpers ===
@@ -124,37 +233,42 @@ The helpers directory contains utility functions and global constants that can b
 
 <pre>
 /app/helpers
-└── constants.php            # Define global constants (e.g., app settings, URLs)
+├── helpers.php              # Core utilities
+└── README.md                # Documentation
 </pre>
 
 === 🗄️ 8. Database Directory ===
-Store all SQL-related files, including schema definitions, triggers, and seed data.
+All SQL-related files.
+
 <pre>
 /database
 ├── /sql
-│   ├── schema.sql           # Initial database schema definition
-│   ├── triggers.sql         # SQL script for all database triggers (e.g., badge awarding triggers)
-│   └── seed_data.sql        # SQL script for populating initial test data (users, cocktails, badges)
+│   ├── schema.sql           # Database schema
+│   ├── seed_data.sql        # Sample data
+│   ├── /triggers         # Triggers
+│   ├── /procedures       # Stored procedures
+│   └── /views            # Database views
 </pre>
-
-
 
 === 📤 9. Uploads ===
 All user-uploaded files, such as cocktail images or user profile pictures, are stored in the uploads directory.
 
 <pre>
 /uploads
-├── /cocktails               # Stores images related to cocktail recipes
-└── /users                   # Stores user profile pictures
+├── /cocktails               # Cocktail images
+└── /users                   # Profile pictures
 </pre>
 
 == 📝 Summary ==
-* '''Controllers''': Handle incoming HTTP requests and delegate tasks to the service layer.
-* '''Models''': Represent the data entities.
+* '''Models''': Defines data entities.
 * '''Services''': Contain business logic and interact with repositories.
+* '''Controllers''': Handle incoming HTTP requests and delegate tasks to the service layer.
 * '''Repositories''': Handle data access operations (CRUD) for each entity.
 * '''Views''': Render the UI for the user to interact with.
 * '''Configuration''': Holds application settings like database connections.
 * '''Database''': SQL-related files (schema, triggers, seed data)
 * '''Helpers''': Contain utility functions and global constants.
 * '''Uploads''': Store user-uploaded files like images.
+
+== Architecture Diagram ==
+[[File:images/ArchitectureDiagram.png|center|600px|Architecture Diagram]]
