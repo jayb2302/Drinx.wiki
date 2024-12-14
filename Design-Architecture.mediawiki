@@ -8,9 +8,9 @@ are all crucial to create something scalable, maintainable and enjoyable.
 
 === ⭐️ The Base: MVC Pattern ===
 The base of any good cocktail is its main ingredient, and for Drinx, it is the MVC Pattern:
-    * ‘’‘Models’’’ begin the core ingredient, define the sructure of the data and how the app interacts with it.
-    * ‘’‘Views’’’ begin the garnish, precenting the app's output in a polished, user-friendly way.
-    * ‘’‘Controllers’’’ is the mixologist, taking requests and directing them to the appropriate logic.
+* Models begin the core ingredient, define the sructure of the data and how the app interacts with it.
+* Views begin the garnish, precenting the app's output in a polished, user-friendly way.
+* Controllers is the mixologist, taking requests and directing them to the appropriate logic.
 
 Each part of the web application has a clear and focused role, making the system organized and easy to expand.
 
@@ -64,13 +64,11 @@ Just like the bar front, The '''/public''' directory is the user-facing side. It
 </pre>
 
 * The '''/public/assets''' folder organizes all static files:
-  - CSS for both components and pages.
-  - JavaScript for interactive elements and functionality.
-  - Brand assets, such as logos and images.
-  - Sounds to make fun and annoying user experience.
+** CSS for both components and pages.
+** JavaScript for interactive elements and functionality.
+** Brand assets, such as logos and images.
+** Sounds to make fun and annoying user experience.
 * The '''/uploads''': User-generated content:
-  - '''/cocktails''': Images uploaded for cocktail recipes.
-  - '''/users''': Profile pictures from users.
 * The '''index.php''' is the main entry point for routing and serving public pages.
 * The '''logout.php''' file provides functionality to securely log users out of the system.
 
@@ -94,7 +92,7 @@ and rendering views.
 </pre>
 
 === 🎮 1. Controllers  ===
-''"Design Pattern: MVC"''<br />
+''Design Pattern: MVC''<br />
 Controllers handle HTTP requests, process logic and connect with services or views.
 
 <pre>
@@ -114,7 +112,7 @@ Controllers handle HTTP requests, process logic and connect with services or vie
 </pre>
 
 === 🧬 2. Models ===
-''"Design Pattern: MVC"''<br />
+''Design Pattern: MVC'' <br />
 The models represent database entities.
 
 <pre>
@@ -134,6 +132,7 @@ The models represent database entities.
 </pre>
 
 === 🛠️ 3. Services ===
+''Design Pattern: Service Layer'' <br />
 The service layer contains the business logic of the application. It processes requests from the controller and interacts with repositories to fetch or manipulate data.
 
 <pre>
@@ -155,6 +154,7 @@ The service layer contains the business logic of the application. It processes r
 </pre>
 
 === 📦 4. Repositories ===
+''Design Pattern: Repository''<br />
 Repositories manage data access by interacting with the database to perform CRUD operations.This allows controllers and services to focus on their specific tasks without dealing directly with database queries.
 
 <pre>
@@ -175,7 +175,7 @@ Repositories manage data access by interacting with the database to perform CRUD
 </pre>
 
 === 👁️ 5. Views ===
-''"Design Pattern: MVC"''<br />
+''Design Pattern: MVC''<br />
 Views render the user interface (UI)
 
 <pre>
