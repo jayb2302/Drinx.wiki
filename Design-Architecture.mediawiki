@@ -270,4 +270,4 @@ All user-uploaded files, such as cocktail images or user profile pictures, are s
 * '''Uploads''': Store user-uploaded files like images.
 
 == Architecture Diagram ==
-[[File:images/ArchitectureDiagram.png|center|600px|Architecture Diagram]]
+[[File:Architecture-Diagram|center|Architecture-Diagram|Architecture Diagram]]
