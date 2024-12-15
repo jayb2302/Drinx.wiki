@@ -132,5 +132,6 @@ The auto-tagging feature streamlines the process for both users and admins:
 * Admins can easily manage new ingredients and assign appropriate tags to keep the database organized.
 
 By automating this process, the system ensures a cleaner, more reliable tagging experience for everyone.
-
+== Auto-Tag Flowchart ==
+[[File:Autotag-Flowchart|center|_AutoTag-Flowchart|AutoTag Flowchart]]
 = Something =

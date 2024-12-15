@@ -1,0 +1,1 @@
+![AutoTag-Diagram](images/AutoTagging-Diagram.png)
