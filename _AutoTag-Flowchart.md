@@ -1,1 +1,1 @@
-![AutoTag-Diagram](images/AutoTag-Diagram.png)
+![AutoTag Diagram](images/AutoTag-Flowchart.png)
