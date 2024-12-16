@@ -1,0 +1,253 @@
+= General =
+
+The Drinx database is meticulously structured to manage a cocktail-sharing platform, balancing performance and scalability. The schema includes 24 core tables and auxiliary views, designed to handle user interactions, content creation, and data categorization. Strong entities, such as users and cocktails, are complemented by weak entities like user_profile, which relies on the primary key of users for its existence, emphasizing data integrity and referential cohesion.
+
+The schema also integrates further integrations such as views and triggers, enhancing functionality without burdening application logic. Views support efficient data aggregation and reporting, while triggers enforce automatic updates, such as assigning badges or managing tags, ensuring seamless operation and up-to-date information.
+
+= ER-Diagram =
+
+The ER-diagram is meant to ensure entry-level overview and enforce readability of all the Entities and their relations, which are implemented in the database.
+
+Traditionally, some tables like junction tables are not presented with much detail in such a diagram. However we have chosen to distinguish between relations and associative entities. By doing so, we establish clarity of what the structure and hierarchy entails.
+
+For example:
+"users" have 1-to-1 relation to "user_profiles". "user_profile has 1-to-many relation to "user_social_links" associative entity, and this "social_platforms" entity has a 1-to-many relation with that associative entity.
+This ensures that each user can have one URL per platform linked to their profile.
+<pre>
+'''users''' ---1-to-1--- '''user_profiles'''
+'''user_profiles''' ---1-to-1 (per platform)--- '''user_social_links'''
+'''user_social_links''' ---many-to-1--- '''social_platforms'''
+</pre>
+
+Furthermore, the cocktail_ingredients table is also an associative entity that connects cocktails and ingredients in a many-to-many relationship. This ensures that a single ingredient can be used in multiple cocktails and a cocktail can consist of multiple ingredients. The composite primary key (cocktail_id, ingredient_id) enforces uniqueness, while additional fields like quantity and unit_id capture vital contextual data.
+<pre> '''cocktails''' ---many-to-many--- '''ingredients''' ---via--- '''cocktail_ingredients''' ---many-to-1--- '''ingredient_unit''' </pre>
+The users entity represents individual users, while badges contains predefined achievements. These are linked through the user_badges associative entity. This design enables a single user to earn multiple badges and a badge to apply to multiple users. Additional context is stored in user_badges, such as earned_at (timestamp) and is_current (to mark the user's active badge). This structure supports scalability, as adding new badges or tracking historical achievements is straightforward.
+<pre> '''users''' ---many-to-many--- '''badges''' ---via--- '''user_badges''' </pre>
+
+Full diagram: [Drinx-ER-diagram](https://github.com/user-attachments/files/18142417/Drinx-ER-diagram.pdf)
+
+
+
+= RDM = 
+
+
+== Normalization ==
+Our database structure adheres to the principles of Third Normal Form (3NF) by ensuring that all relations are properly normalized. Each table structure is designed to avoid redundancy, ensure atomicity, and eliminate transitive dependencies.
+
+=== 1. Adherence to 1NF and 2NF ===
+All tables comply with First Normal Form (1NF) by ensuring that:
+
+* Each column contains atomic, indivisible values.
+* There are no repeating groups or arrays.
+* Every table has a defined primary key that uniquely identifies each row.
+Additionally, the schema satisfies Second Normal Form (2NF) by ensuring that all non-key attributes are fully functionally dependent on the primary key. For composite primary keys, attributes are dependent on the entire composite key rather than parts of it.
+
+=== 2. Elimination of Transitive Dependencies ===
+The schema ensures that non-key attributes are dependent solely on the primary key of the respective table, with no dependency on other non-key attributes:
+
+* For example, in the users table, the account_status_id links to the account_status table, ensuring that status information is maintained separately and not derived indirectly from another non-key attribute.
+* Similarly, the cocktails table references categories and difficulty_levels through foreign keys, avoiding any transitive dependency within the table.
+
+=== 3. Appropriate Use of Relationships ===
+The schema effectively uses foreign keys to represent relationships between entities, ensuring referential integrity:
+
+* One-to-Many relationships (e.g., users to cocktails) and Many-to-Many relationships (e.g., user_badges) are handled using linking tables or foreign key constraints.
+* Composite primary keys in tables like cocktail_ingredients and user_badges ensure that each record is uniquely identifiable and fully dependent on the composite key.
+
+=== 4. Normalization Across Tables ===
+Each table serves a specific purpose and encapsulates distinct attributes:
+
+* Tables like categories, badges, and difficulty_levels define unique attributes that avoid duplication and redundancy.
+* Linking-tables or associative like user_badges and cocktail_tags ensure proper Many-to-Many relationships without repeating data.
+
+= Schema =
+
+Our database schema defines tables with constraints, data types, and default values to enforce consistency. The choice of data types reflects practical considerations for storage and performance. For instance, varchar(50) is used for usernames to cap length without wasting storage, while decimal(5,2) ensures precise measurements in cocktail_ingredients. Constraints like NOT NULL, UNIQUE, and DEFAULT enforce business rules directly at the database level, minimizing the need for application-side validation. For example, the DEFAULT CURRENT_TIMESTAMP in comments automates timestamp handling.
+
+Primary and foreign keys define relationships, e.g., cocktail_ingredients uses composite primary keys (cocktail_id, ingredient_id) to ensure unique combinations. Cascading deletes in comments and likes automatically remove dependent records, maintaining data integrity. 
+
+== Example of Constraints and Data Types: ==
+
+<pre>
+ CREATE TABLE `users` (
+  `user_id` int PRIMARY KEY AUTO_INCREMENT,
+  `username` varchar(50) UNIQUE NOT NULL,
+  `email` varchar(100) UNIQUE NOT NULL,
+  `password` varchar(255) NOT NULL,  -- Storing hashed passwords
+  `account_status_id` int NOT NULL,
+  `join_date` timestamp DEFAULT CURRENT_TIMESTAMP,
+  `last_login` timestamp NULL,
+  `is_admin` BOOLEAN DEFAULT 0,
+  FOREIGN KEY (`account_status_id`) REFERENCES `account_status`(`account_status_id`)
+); 
+</pre>
+
+== Example of Composite Keys: ==
+
+<pre> 
+CREATE TABLE `cocktail_ingredients` (
+  `cocktail_id` int NOT NULL,
+  `ingredient_id` int NOT NULL,
+  `quantity` decimal(5,2) NOT NULL,
+  `unit_id` int,
+  PRIMARY KEY (`cocktail_id`, `ingredient_id`),
+  FOREIGN KEY (`cocktail_id`) REFERENCES `cocktails`(`cocktail_id`) ON DELETE CASCADE,
+  FOREIGN KEY (`ingredient_id`) REFERENCES `ingredients`(`ingredient_id`),
+  FOREIGN KEY (`unit_id`) REFERENCES `ingredient_unit`(`unit_id`)
+);
+</pre>
+
+This schema design emphasizes modularity and extensibility by ensuring efficient relationships, prevents duplication, and enforces consistency directly at the database level.
+
+[https://github.com/jayb2302/Drinx/blob/master/database/sql/schema.sql Link to full Schema]
+
+= Triggers =
+The following is a set of triggers that determine some of the behavior within the platform's database.
+
+== auto_tag_cocktail ==
+Automatically assigns tags to cocktails based on their ingredients after an ingredient is added. Ensures cocktails are correctly categorized using existing ingredient_tags.
+<pre>
+DELIMITER //
+CREATE OR REPLACE TRIGGER auto_tag_cocktail
+AFTER INSERT ON cocktail_ingredients
+FOR EACH ROW
+BEGIN
+    -- Log the trigger action
+    INSERT INTO trigger_debug (cocktail_id, tag_id, ingredient_id)
+    SELECT NEW.cocktail_id, it.tag_id, NEW.ingredient_id
+    FROM ingredient_tags it
+    WHERE it.ingredient_id = NEW.ingredient_id;
+    
+    IF NOT EXISTS (
+        SELECT 1
+        FROM cocktail_tags
+        WHERE cocktail_id = NEW.cocktail_id
+          AND tag_id IN (
+              SELECT tag_id
+              FROM ingredient_tags
+              WHERE ingredient_id = NEW.ingredient_id
+          )
+    ) THEN
+        INSERT INTO cocktail_tags (cocktail_id, tag_id)
+        SELECT NEW.cocktail_id, it.tag_id
+        FROM ingredient_tags it
+        WHERE it.ingredient_id = NEW.ingredient_id;
+    END IF;
+END //
+DELIMITER ;
+</pre>
+
+== remove_uncategorized_tag ==
+This trigger removes the “Uncategorized” tag from an ingredient once another tag has been assigned. 
+It ensures that when an ingredient gets a tag other than “Uncategorized,” the default “Uncategorized” tag is removed.
+
+<pre>
+DELIMITER //
+DROP TRIGGER IF EXISTS remove_uncategorized_tag //
+CREATE TRIGGER remove_uncategorized_tag
+AFTER INSERT ON ingredient_tags
+FOR EACH ROW
+BEGIN
+    DELETE FROM ingredient_tags
+    WHERE ingredient_id = NEW.ingredient_id
+      AND tag_id = (SELECT tag_id FROM tags WHERE name = 'Uncategorized')
+      AND NOT EXISTS (
+          SELECT 1
+          FROM ingredient_tags
+          WHERE ingredient_id = NEW.ingredient_id
+            AND tag_id != (SELECT tag_id FROM tags WHERE name = 'Uncategorized')
+      );
+END //
+DELIMITER ;
+</pre>
+
+== update_user_badges ==
+Updates user badges after a new cocktail is created. Awards badges based on total recipes and marks the highest badge as current ensuring badge consistency.
+
+<pre>
+DROP TRIGGER IF EXISTS `update_user_badges`;
+DELIMITER $$
+CREATE TRIGGER `update_user_badges` AFTER INSERT ON `cocktails` FOR EACH ROW BEGIN
+    SET @recipe_count = (SELECT COUNT(*) FROM cocktails WHERE user_id = NEW.user_id);
+
+    SET @new_badge_id = (
+        CASE
+            WHEN @recipe_count >= 100 THEN 10
+            WHEN @recipe_count >= 70 THEN 9
+            WHEN @recipe_count >= 50 THEN 8
+            WHEN @recipe_count >= 40 THEN 7
+            WHEN @recipe_count >= 30 THEN 6
+            WHEN @recipe_count >= 20 THEN 5
+            WHEN @recipe_count >= 15 THEN 4
+            WHEN @recipe_count >= 10 THEN 3
+            WHEN @recipe_count >= 5 THEN 2
+            ELSE 1
+        END
+    );
+
+    IF (SELECT COUNT(*)
+        FROM user_badges
+        WHERE user_id = NEW.user_id AND badge_id = @new_badge_id
+    ) = 0 THEN
+        UPDATE user_badges
+        SET is_current = 0
+        WHERE user_id = NEW.user_id AND is_current = 1;
+
+        INSERT INTO user_badges (user_id, badge_id, earned_at, is_current)
+        VALUES (NEW.user_id, @new_badge_id, NOW(), 1);
+    ELSE
+        UPDATE user_badges
+        SET is_current = 1
+        WHERE user_id = NEW.user_id AND badge_id = @new_badge_id;
+    END IF;
+END
+$$
+DELIMITER ;
+</pre>
+
+= Views =
+The database benefits from using views to centralize complex or frequently used query logic within the database, ensuring consistent results and reducing redundancy.
+
+== view_user_stats ==
+Provides user statistics of total cocktails published, likes, and comments received whilst simplifying user data retrieval for profiles.
+<pre>
+CREATE VIEW view_user_stats AS
+SELECT 
+    ct.user_id,
+    COUNT(DISTINCT ct.cocktail_id) AS cocktail_count,
+    COUNT(DISTINCT l.like_id) AS likes_received,
+    COUNT(DISTINCT c.comment_id) AS comments_received
+FROM cocktails ct
+LEFT JOIN likes l ON l.cocktail_id = ct.cocktail_id
+LEFT JOIN comments c ON c.cocktail_id = ct.cocktail_id
+GROUP BY ct.user_id;
+</pre>
+
+== view_user_with_most_recipes ==
+Pre-computes a list of users with highest recipe count, and reduces redundancy by integrating profile data.
+<pre>
+CREATE VIEW view_user_with_most_recipes AS
+SELECT 
+    u.user_id,
+    u.username,
+    p.profile_picture,
+    COUNT(c.cocktail_id) AS recipe_count
+FROM users u
+LEFT JOIN cocktails c ON u.user_id = c.user_id
+LEFT JOIN user_profile p ON u.user_id = p.user_id
+GROUP BY u.user_id, u.username, p.profile_picture
+ORDER BY recipe_count DESC;
+</pre>
+
+== view_cocktails_sorted_by_like ==
+This view lists the most liked cocktail and is used for sorting most popular cocktails on the homepage.
+<pre>
+CREATE VIEW view_cocktails_sorted_by_likes AS
+SELECT 
+    c.*, 
+    COUNT(l.like_id) AS like_count
+FROM cocktails c
+LEFT JOIN likes l ON c.cocktail_id = l.cocktail_id
+GROUP BY c.cocktail_id
+ORDER BY like_count DESC;
+</pre>
