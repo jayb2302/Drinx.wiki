@@ -106,32 +106,25 @@ public function searchCocktails($query) {
 
 == Cross-site scripting XXS ==
 
-To protect the platform against Cross-Site Scripting (XSS) attacks, we sanitize all user-generated content before displaying it on the website.
-XSS vulnerabilities occur when attackers inject malicious scripts into web pages that are then executed in the browser of unsuspecting users.
+To protect the platform against Cross-Site Scripting (XSS) attacks, we sanitize all user-generated content on client side.
 
 === Preventive Measures ===
 
-To ensure user inputs are safe, we utilize the PHP function htmlspecialchars() throughout the application.
-This function converts special characters (e.g., <, >, &, ") into HTML entities, preventing them from being interpreted as executable code in the browser. This ensures any potentially harmful input, such as <script>alert('XSS')</script>, is displayed as text rather than executed.
+We make sure user inputs are safe by using the PHP function htmlspecialchars() throughout the application.
+The function converts special characters (e.g., <, >, &, ") into HTML entities, preventing them from being interpreted as executable code in the browser. This prevents potentially harmful input, such as <script>alert('XSS')</script>, from being executed and displays them as text instead.
 
 ==== Example 1: Comments ====
-
-User comments are sanitized before being displayed, ensuring no malicious scripts can execute:
 
 <pre> <p><?= htmlspecialchars($comment->getCommentText() ?? 'No comment text available') ?></p> </pre>
 
 ==== Example 2: User Profile ====
-
-We apply the same sanitization to user profile fields, such as bios, to prevent XSS in personalized content:
 
 <pre> <span class="bio-content"> <?= htmlspecialchars($profile->getBio() ?? 'This user has not set a bio yet.'); ?> </span> </pre>
 
 ==== Neutralizes Malicious Inputs: ====
 
 * Prevents <script> and other harmful tags from being executed.
-* Protects User Data: Ensures a safe browsing experience for all users.
-
-By consistently applying htmlspecialchars() to all user-generated content, we maintain the security and integrity of the platform, safeguarding users from XSS vulnerabilities.
+* Protects User Data: Ensures a safe experience for all users.
 
 == Security Enhancements ==
 To protect the application further:
