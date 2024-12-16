@@ -1,15 +1,14 @@
 ----
 == Quick Links ==
 * 🏠 [[Home]] - Overview of the project
-* 🗺️ [[Sitemap]] - Visual flow and structure of the site
+* 🗺️ [[File:_Sitemap|center|_Sitemap|Drinx Sitemap]] - Visual flow and structure of the site
 * 🗄️ [[Database]] - Schema, ER diagrams, and relational models
-** 📊 [[ER Diagram|_ER-Diagram]] - Complete entity-relationship diagram
+** 📊 [[File:_ER-Diagram|center|_ER-Diagram|ER Diagram]] - Complete entity-relationship diagram
 * 🛠️ [[Technical Details]] - Implementation specifics and core details
-** 🔄 [[AutoTag Flowchart|_AutoTag-Flowchart]] - Auto-tagging process explained
+** 🔄 [[File:Autotag-Flowchart|center|_AutoTag-Flowchart|AutoTag Flowchart]] - Auto-tagging process explained
 * 🔒 [[Security & Session Management]] - Authentication, session handling, and security measures
 * 🏗️ [[Design Architecture]] - System architecture and component details
-** 📜 [[Architecture Diagram|_Architecture-Diagram]] - System design overview
-* 🔧 [[Admin Features]] - Documentation for admin-related tasks
+** 📜 [[File:Architecture-Diagram|center|_Architecture-Diagram|Architecture Diagram]] - System design overview
 
 == Acknowledgments ==
 Special thanks to:
