@@ -70,7 +70,7 @@ Our database schema defines tables with constraints, data types, and default val
 
 Primary and foreign keys define relationships, e.g., `cocktail_ingredients` uses composite primary keys (`cocktail_id`, `ingredient_id`) to ensure unique combinations. Cascading deletes in `comments` and `likes` automatically remove dependent records, maintaining data integrity. 
 
-=== Example of Constraints and Data Types: ===
+=== Constraints and Data Types: ===
 <pre>
  CREATE TABLE `users` (
   `user_id` int PRIMARY KEY AUTO_INCREMENT,
@@ -85,7 +85,7 @@ Primary and foreign keys define relationships, e.g., `cocktail_ingredients` uses
 ); 
 </pre>
 
-=== Example of Composite Keys: ===
+=== Composite Keys: ===
 <pre> 
 CREATE TABLE `cocktail_ingredients` (
   `ingredient_id` int NOT NULL,
