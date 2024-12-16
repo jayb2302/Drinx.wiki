@@ -31,12 +31,10 @@ We collaborate through '''Pull Requests (PRs)'''. This is improves code quality 
 
 == 📎 Documentation Links ==
 Here’s a quick navigation guide to the most important pages in our documentation:
-* [[Project Structure]]
 * [[Database]]
 * [[Sitemap]]
-* [[Admin Features]]
 * [[Security & Session Management]]
-* [[Architecture]]
+* [[Design Architecture]]
 * [[Technical Details]]
 ----
 
