@@ -32,8 +32,7 @@ The users entity represents individual users, while badges contains predefined a
 `users` **many-to-many** `badges` **via** `user_badges` 
 </pre>
 
-Full diagram: [Drinx-ER-diagram](https://github.com/user-attachments/files/18142417/Drinx-ER-diagram.pdf)
-Full diagram: [_ER-diagram](./_ER-diagram.md)
+Full diagram: [[File:_ER-Diagram|center|_ER-Diagram|ER Diagram]]
 
 
 == RDM == 
@@ -213,7 +212,7 @@ GROUP BY u.user_id, u.username, p.profile_picture
 ORDER BY recipe_count DESC;
 </pre>
 
-=== view_cocktails_sorted_by_like ===
+=== `view_cocktails_sorted_by_like` ===
 This view lists the most liked cocktail and is used for sorting most popular cocktails on the homepage.
 <pre>
 CREATE VIEW `view_cocktails_sorted_by_likes` AS
