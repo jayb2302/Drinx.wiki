@@ -108,7 +108,7 @@ The following is a set of triggers that determine some of the behavior within th
 
 === `auto_tag_cocktail` ===
 Automatically assigns tags to cocktails based on their ingredients after an ingredient is added. Cocktails are correctly tagged.
-For a detailed explanation of how the `auto_tag_cocktail` trigger works, see the [[Technical-Details#Auto-Tagging-Cocktails|Auto-Tagging Cocktails section in Technical Details]].
+For a detailed explanation of how the `auto_tag_cocktail` trigger works, see the [[Technical-Details#Auto-Tagging-Cocktails|Auto-Tagging  section in Technical Details]].
 
 === `remove_uncategorized_tag` ===
 This trigger removes the "Uncategorized" tag from an ingredient once another tag has been assigned. 
