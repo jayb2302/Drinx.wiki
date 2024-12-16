@@ -38,31 +38,41 @@ Full diagram: [[File:_ER-Diagram|center|_ER-Diagram|ER Diagram]]
 == RDM == 
 
 === Normalization ===
-Our database structure adheres to the principles of Third Normal Form (3NF) by ensuring that all relations are properly normalized. Each table structure is designed to avoid redundancy, ensure atomicity, and eliminate transitive dependencies.
+Our database schema adheres to Third Normal Form (3NF) by ensuring:
+1. '''Atomic Values''' in all tables.
+2. Elimination of '''partial and transitive dependencies'''
+3. Effective use of relationships via '''foreign keys''' and '''composite primary keys''' for intergrity and normalization. 
 
-==== 1. Adherence to 1NF and 2NF ====
-All tables comply with First Normal Form (1NF) by ensuring that:
-* Each column contains atomic, indivisible values.
-* There are no repeating groups or arrays.
-* Every table has a defined primary key that uniquely identifies each row.
+==== 1. First and Second Normal Forms ====
+'''1NF:'''
+All tables are in 1NF, as:
+* Each column contains single, indivisible value (e.g., `username`in `users`).
+* Tables avoid repeating groups of arrays.
+* Each table has a unique primary key.
 
-Additionally, the schema satisfies Second Normal Form (2NF) by ensuring that all non-key attributes are fully functionally dependent on the primary key. For composite primary keys, attributes are dependent on the entire composite key rather than parts of it.
+'''2NF:'''
+The schema also satisfies 2NF:
+* Non-key attributes are fully dependent on the primary key.
+* In tables with composite keys (e.g., `cocktail_ingredients`), atributes depend on the entire key, not a part of it
 
-==== 2. Elimination of Transitive Dependencies ====
-The schema ensures that non-key attributes are dependent solely on the primary key of the respective table, with no dependency on other non-key attributes:
+
+==== 2. Third Normal Form ====
+The schema eliminates transitive dependencies:
+* In `users`, `account_status_id` is a foreign key referencing `account_status`. No non-key attribute (e.g., `username`, `email`) depends on `account_status_id`.
+* Similarly, in `cocktails`, `category_id`and `difficulty_id` reference seperate tables, avoiding any transitive dependency within the table
 
 *For example, in the `users` table, the `account_status_id` links to the `account_status` table, ensuring that status information is maintained separately and not derived indirectly from another non-key attribute.
 *Similarly, the `cocktails` table references `categories` and `difficulty_levels` through foreign keys, avoiding any transitive dependency within the table.
 
-==== 3. Appropriate Use of Relationships ====
-The schema effectively uses foreign keys to represent relationships between entities, ensuring referential integrity:
-* One-to-Many relationships (e.g., `users` to `cocktails`) and **many-to-many** relationships (e.g., `user_badges`) are handled using linking tables or foreign key constraints.
-* Composite primary keys in tables like `cocktail_ingredients` and `user_badges` ensure that each record is uniquely identifiable and fully dependent on the composite key.
+==== 3. Relationships and Referential Intergrity ====
+The schema effectively uses relationships to maintain referential integrity:
+* One-to-Many: Relationships such as `users` --> `cocktails` are managed through foreign keys.
+* Many-to-Many: Relationships like `user_badges`use linking tables with composite primary keys to ensure uniqueness and proper normalization.
 
-==== 4. Normalization Across Tables ====
-Each table serves a specific purpose and encapsulates distinct attributes:
-* Tables like `categories`, `badges`, and `difficulty_levels` define unique attributes that avoid duplication and redundancy.
-* Linking-tables or associative like `user_badges` and `cocktail_tags` ensure proper **many-to-many** relationships without repeating data.
+==== 4. Avouding Redundancy ====
+Each table serves a unique purpose, avoiding data duplication:
+* Tables like `categories`, `badges`, and `difficulty_levels` define unique data, avoiding redundancy.
+* Linking tables like `user_badges` and `cocktail_tags` manage **Many-to-Many** relationships effectively, avoiding data duplication.
 
 == Schema ==
 
