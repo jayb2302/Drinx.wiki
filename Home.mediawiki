@@ -1,98 +1,50 @@
 = 🏠 Drinx - Introduction =
 
 == 📂 Project Overview  ==
-'''Drinx''', is a cocktail library disguised as a social media platform. Here, people can be inspired by a collection of recipes served by the community, Users can share their recipes and give feedback on creations shared by others. 
+'''Drinx''', is a cocktail library disguised as a social media platform. Here, people can be inspired by a collection of recipes served by the community.
+Users can share their recipes and give feedback on creations shared by others. 
 
 ===  ✨ Key Features === 
 * ''' 🔐 User Authentication ''': Users can sign up, log in, and manage their profiles.
 * ''' 🍸 Cocktail Creation''': Users can create, edit, and delete their cocktail recipes.
-* ''' 💬 Interaction''': Users can like and comment on cocktail recipes and follow other users.
-* ''' 🛠️ Admin Dashboard''': Admins can manage users, badges, and content.
-* ''' 🏅 User Badges & Ranks''': Users can earn badges and achieve ranks based on their activity.
-
+* ''' 💬 Interaction''': Users can like and comment and reply on cocktail recipes and follow other users.
+* ''' 🛠️ Admin Dashboard''': Admins can manage users, tags, and ingredients.
+* ''' 🏅 User Badges''': Users can earn badges based on their activity.
+* ''' 🏷️ Auto Tagging''': Recipes are auto tagged based on ingredients.
 ----
 
-== 🗃️ Project Structure ==
-The application follows the '''MVC (Model-View-Controller)''' design pattern and is organized as follows:
-
-<pre>
-/
-├── README.md           # Main project README file
-├── /app                # Contains the core application logic
-├── /database           # Contains database schema, seed data, and triggers
-├── /public             # Public-facing files (index.php, assets)
-├── router.php          # Central routing file that handles incoming requests
-├── routes.php          # Defines route mappings and their corresponding controllers/actions
-</pre>
-
-----
-
-== 🌳 Branching Strategy ==
+=== 🔄 Workflow ===
 
 === 🛤️ Branching Structure ===
+We follow this branching structure:
 * '''master''': The stable production branch.
 * '''develop''': The branch where all features get merged before being released.
 * '''Feature branches''': Feature-specific branches, such as ''feature/login-page'' or ''feature/refactor-auth''.
-
-=== 🔄 Workflow ===
-We follow this branching structure:
-
-# **Starting a new feature**:
-* Always branch off ''develop''.
-* Use meaningful branch names like ''feature/user-authentication''.
-<pre>
-git checkout develop
-git pull origin develop
-git checkout -b feature/your-feature-name
-</pre>
-
-# **Committing changes**:
-Commit frequently and use clear commit messages:
-<pre>
-git commit -m "feat: added login functionality"
-</pre>
-
-# **Pushing changes**:
-<pre>
-git push origin feature/your-feature-name
-</pre>
-
 ----
 
-== 🤝 Collaborating with Pull Requests ==
-We collaborate through '''Pull Requests (PRs)'''. This is how we ensure code quality and consistency.
-
-# **Opening a PR**:
-* Open a PR from your branch into the ''develop'' branch.
-* Add a meaningful title and description (e.g., "Added user login functionality").
+=== 🤝 Collaborating with Pull Requests ===
+We collaborate through '''Pull Requests (PRs)'''. This is improves code quality and consistency.
 
 # **Code review**:
-* Check for any bugs or issues.
-* Ensure the code follows best practices.
-
+* All Pull requests to develop and master have to be reviewd and approved before merging.
 ----
 
 == 📎 Documentation Links ==
 Here’s a quick navigation guide to the most important pages in our documentation:
-* [[Design Architecture]]
+* [[Project Structure]]
 * [[Database]]
-* [[Site-map]]
-* [[Flowchart]]
+* [[Sitemap]]
 * [[Admin Features]]
 * [[Security & Session Management]]
+* [[Architecture]]
+* [[Technical Details]]
+----
 
 == 🛡️ Security Considerations ==
 We've built several security measures into the platform:
 * '''Session Handling''': Sessions manage user authentication and maintain user state.
-* '''Password Encryption''': User passwords are encrypted using hashing algorithms.
-* '''Admin Access Control''': Only administrators can access sensitive site functions.
-
-----
-
-== 🛣️ Roadmap ==
-* '''Set up user profile and badge system''': In Progress
-* '''Create cocktail interaction (like/comment)''': Completed
-* '''Implement admin dashboard''': In Progress
-
+* '''CSRF Tokens''': Cross-Site Request Forgery (CSRF) are implemented to prevent unauthorized form submissions.
+* '''Password Hashing''': User passwords are stored using hashing algorithms to avoid that plaintext passwords are never savedþ
+* '''Admin Access Control''': Administratove functions and sensitive site operations are restricted to users with admin privileges.
 ----
 
