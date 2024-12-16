@@ -234,6 +234,6 @@ Access to delete account section provided for:
 
 Additionally only Admins have access to the hidden input that holds the ID value of the viewed profile. This prevents users from manipulating that input and hereby potentially deleting other accounts. 
 
-Full logic of the method: [[File:_deleteAccount-method|center|_deleteAccount-method|deleteAccount]]
+* Full logic of the method: [[File:_deleteAccount-method|center|_deleteAccount-method|deleteAccount]]
 
 
