@@ -1,10 +1,9 @@
 = 🔒 Security =
 
 == SQL injection ==
-To protect the Drinx platform from SQL injection, we implemented prepared statements for all database queries.
-This ensures user inputs are treated as data rather than executable code, preventing malicious injection.
+To protect the Drinx platform from SQL injection, we implemented prepared statements for all database queries, assuring that user inputs are treated as data rather than executable code, preventing malicious injection.
 ==== Preventive Measures ==== 
-Prepared statements were integrated across all repositories. Here's an example of adding a comment securely:
+The following is an example of this security initiative used for adding comments, such implementations have been utilized on all repositories.
 <pre>
     public function addComment($userId, $cocktailId, $commentText, $parentCommentId = null)
     {
@@ -32,7 +31,7 @@ This method ensures all input data is securely parameterized and cannot be misus
 ==== Key Benefits ====
 
 * Prevents Malicious Inputs: Blocks attacks like ' OR '1'='1.
-* Data Security: Safeguards sensitive information and database integrity.
+* Data Security: Safeguards sensitive data and database integrity.
 With these measures in place, Drinx maintains a robust defense against SQL injection threats.
 
 == Wildcard Abuse ==
