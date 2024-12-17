@@ -34,19 +34,19 @@ class BaseController
 <pre lang="php">
 class UserController extends BaseController
 {
-    private $imageService;
-    private $badgeService;
+ private $imageService;
+ private $badgeService;
 
-    public function __construct(
-        AuthService $authService,
-        UserService $userService,
-        CocktailService $cocktailService,
-        ImageService $imageService,
-        BadgeService $badgeService
-    ) {
-        parent::__construct($authService, $userService, $cocktailService);
-        $this->imageService = $imageService;
-        $this->badgeService = $badgeService;
-    }
+ public function __construct(
+   AuthService $authService,
+   UserService $userService,
+   CocktailService $cocktailService,
+   ImageService $imageService,
+   BadgeService $badgeService
+ ) {
+     parent::__construct($authService, $userService, $cocktailService);
+     $this->imageService = $imageService;
+     $this->badgeService = $badgeService;
+ }
 }
 </pre>
