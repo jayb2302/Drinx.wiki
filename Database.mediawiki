@@ -20,7 +20,7 @@ This ensures that each user can have one URL per platform linked to their profil
 `user_social_links` **many-to-1** `social_platforms`
 </pre>
 
-Furthermore, the cocktail_ingredients table is also an associative entity that connects cocktails and ingredients in a many-to-many relationship. This ensures that a single ingredient can be used in multiple cocktails and a cocktail can consist of multiple ingredients. The composite primary key (cocktail_id, ingredient_id) enforces uniqueness, while additional fields like quantity and unit_id capture vital contextual data.
+The cocktail_ingredients table is also an associative entity that connects cocktails and ingredients in a many-to-many relationship. This ensures that a single ingredient can be used in multiple cocktails and a cocktail can consist of multiple ingredients. The composite primary key (cocktail_id, ingredient_id) enforces uniqueness, while additional fields like quantity and unit_id capture vital contextual data.
 
 <pre> 
 `cocktails` **many-to-many** `ingredients` **via** `cocktail_ingredients` **many-to-1** `ingredient_unit`
@@ -40,7 +40,7 @@ It is at the Relational Data Model where the harmonizing ingredients get stirred
 The entities and attributes are organized and displayed as tables and fields with defined data types.
 With the introduction of foreign keys, we see the importance of two main ingredients, and how they shape and define how other ingredients are meant to mix with each other, '''user_id''' and '''cocktail_id'''.
 
-View Model: [[File:_deleteAccount-method|center|_deleteAccount-method|deleteAccount Method]]
+Full diagram: [[File:_Drinx-RDM|center|_Drinx-RDM|Drinx-RDM]]
 
 
 === Normalization ===
