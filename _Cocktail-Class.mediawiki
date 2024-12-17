@@ -2,44 +2,34 @@
 This class represents a cocktail entity and has methods to manage its data. It uses a constructor to initialize these properties, 
 making it easy and flexible to create new instances of the class.
 
-It features utility methods, such as mapping difficulty levels (1 = Easy, 2 = Medium, 3 = Hard) to user-friendly labels.
+It features utility methods, such as mapping difficulty levels ''(1 = Easy, 2 = Medium, 3 = Hard)'' to user-friendly labels.
 
 '''Note''': This is a simplified version of the class for demonstration purposes. 
 <pre lang="php">
 class Cocktail
 {
-	private $cocktail_id;
-	private $title;
-	private $description;
-	private $prep_time;
-	private $difficulty_id;
-	private $ingredients = [];
-	private $steps = [];
-	private $tags = [];
+  private $cocktail_id;
+  private $title;
+  private $description;
+  private $prep_time;
+  private $difficulty_id;
+  private $ingredients = [];
+  private $steps = [];
+  private $tags = [];
 
-	public function __construct($cocktail_id, $title, $description, $prep_time, $difficulty_id)
-	{
-			$this->cocktail_id = $cocktail_id;
-			$this->title = $title;
-			$this->description = $description;
-			$this->prep_time = $prep_time;
-			$this->difficulty_id = $difficulty_id;
-	}
+  public function __construct($cocktail_id, $title, $description, $prep_time, $difficulty_id)
+  {
+     $this->cocktail_id = $cocktail_id;
+     $this->title = $title;
+     $this->description = $description;
+     $this->prep_time = $prep_time;
+     $this->difficulty_id = $difficulty_id;
+  }
 
-	public function getTitle()
-	{
-			return $this->title;
-	}
+  public function getTitle() { return $this->title;}
 
-	public function getDifficultyName()
-	{
-			$difficultyMap = [1 => 'Easy', 2 => 'Medium', 3 => 'Hard'];
-			return $difficultyMap[$this->difficulty_id] ?? 'Unknown';
-	}
+  public function getDifficultyName(){ $difficultyMap = [1 => 'Easy', 2 => 'Medium', 3 => 'Hard']; return $difficultyMap[$this >difficulty_id] ?? 'Unknown'; }
 
-	public function addIngredient($ingredient)
-	{
-			$this->ingredients[] = $ingredient;
-	}
-}
+  public function addIngredient($ingredient) { $this->ingredients[] = $ingredient; }
+ }
 </pre>
