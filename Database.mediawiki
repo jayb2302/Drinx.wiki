@@ -40,7 +40,7 @@ It is at the Relational Data Model where the harmonizing ingredients get stirred
 The entities and attributes are organized and displayed as tables and fields with defined data types.
 With the introduction of foreign keys, we see the importance of two main ingredients, and how they shape and define how other ingredients are meant to mix with each other, '''user_id''' and '''cocktail_id'''.
 
-View Model: [[File:_deleteAccount-method|center|_deleteAccount|deleteAccount]]
+View Model: [[File:_deleteAccount-method|center|_deleteAccount-method|deleteAccount Method]]
 
 
 === Normalization ===
