@@ -123,7 +123,8 @@ This schema design emphasizes modularity and extensibility by ensuring efficient
 The following is a set of triggers that determine some of the behavior within the platform's database.
 
 === `auto_tag_cocktail` ===
-Automatically assigns tags to cocktails based on their ingredients after an ingredient is added. Cocktails are correctly tagged.
+Automatically assigns tags to cocktails based on their ingredients after an ingredient is added.
+Helps maintains correct tagging for cocktails.
 For a detailed explanation of how the `auto_tag_cocktail` trigger works, see the [[Technical-Details#Auto-Tagging-Cocktails|Auto-Tagging  section in Technical Details]].
 
 === `remove_uncategorized_tag` ===
