@@ -2,17 +2,17 @@
 
 The Drinx database is meticulously structured to manage a cocktail-sharing platform, balancing performance and scalability. The schema includes 24 core tables and auxiliary views, designed to handle user interactions, content creation, and data categorization. Strong entities, such as users and cocktails, are complemented by weak entities like user_profile, which relies on the primary key of users for its existence, emphasizing data integrity and referential cohesion.
 
-The schema also integrates further integrations such as views and triggers, enhancing functionality without burdening application logic. Views support efficient data aggregation and reporting, while triggers enforce automatic updates, such as assigning badges or managing tags, ensuring seamless operation and up-to-date information.
+The schema integrates further implementations such as views and triggers, enhancing functionality without burdening application logic. Views support efficient data aggregation and reporting, while triggers enforce automatic updates, such as assigning badges or managing tags.
 
 == ER-Diagram ==
 
-The ER-diagram is meant to ensure entry-level overview and enforce readability of all the Entities and their relations, which are implemented in the database.
+The ER-diagram is meant to ensure entry-level overview and assure readability of all the Entities and their relations, which are implemented in the database.
 
-Traditionally, some tables like junction tables are not presented with much detail in such a diagram. However we have chosen to distinguish between relations and associative entities. By doing so, we establish clarity of what the structure and hierarchy entails.
+Traditionally, some tables like junction tables are not presented with much detail in such a diagram. We have chosen to distinguish between relations and associative entities as we want to establish clarity of what the structure and hierarchy entails.
 
 For example:
 `users` have 1-to-1 relation to `user_profiles`. `user_profile` has |1-to-many| relation to `user_social_links` associative entity, and this `social_platforms` entity has a 1-to-many relation with that associative entity.
-This ensures that each user can have one URL per platform linked to their profile.
+This restricts user-links to 1 URL per platform.
 
 <pre>
 `users` **1-to-1** `user_profiles`
@@ -20,13 +20,13 @@ This ensures that each user can have one URL per platform linked to their profil
 `user_social_links` **many-to-1** `social_platforms`
 </pre>
 
-The cocktail_ingredients table is also an associative entity that connects cocktails and ingredients in a many-to-many relationship. This ensures that a single ingredient can be used in multiple cocktails and a cocktail can consist of multiple ingredients. The composite primary key (cocktail_id, ingredient_id) enforces uniqueness, while additional fields like quantity and unit_id capture vital contextual data.
+The cocktail_ingredients table is an associative entity that connects cocktails and ingredients in a many-to-many relationship. This allows a single ingredient to be used in multiple cocktails and that a cocktail can consist of multiple ingredients. The composite primary key (cocktail_id, ingredient_id) forces uniqueness, while fields like quantity and unit_id capture vital contextual data.
 
 <pre> 
 `cocktails` **many-to-many** `ingredients` **via** `cocktail_ingredients` **many-to-1** `ingredient_unit`
 </pre>
 
-The users entity represents individual users, while badges contains predefined achievements. These are linked through the `user_badges` associative entity. This design enables a single user to earn multiple badges and a badge to apply to multiple users. Additional context is stored in `user_badges`, such as `earned_at` (timestamp) and `is_current` (to mark the user's active badge). This structure supports scalability, as adding new badges or tracking historical achievements is straightforward.
+The users entity represents individual users, while badges contains predefined achievements. These are linked through the `user_badges` associative entity. This design enables a single user to earn multiple badges and a badge to apply to multiple users. Additional context is stored in `user_badges`, such as `earned_at` (timestamp) and `is_current` (to mark the user's active badge). This structure supports scalability, as adding new badges or tracking achievements is straightforward.
 
 <pre> 
 `users` **many-to-many** `badges` **via** `user_badges` 
@@ -36,15 +36,14 @@ Full diagram: [[File:_ER-Diagram|center|_ER-Diagram|ER Diagram]]
 
 
 == RDM == 
-It is at the Relational Data Model where the harmonizing ingredients get stirred into what ER-diagram evokes.
-The entities and attributes are organized and displayed as tables and fields with defined data types.
-With the introduction of foreign keys, we see the importance of two main ingredients, and how they shape and define how other ingredients are meant to mix with each other, '''user_id''' and '''cocktail_id'''.
+It is at the Relational Data Model where ingredients get stirred into what the ER-diagram evokes.
+The entities and attributes are organized and displayed as tables and fields with defined data types, and the introduction of foreign keys, highlight how vital '''user_id''' and '''cocktail_id''' are to the relations made in the database.
 
 Full diagram: [[File:_Drinx-RDM|center|_Drinx-RDM|Drinx-RDM]]
 
 
 === Normalization ===
-Our database schema adheres to Third Normal Form (3NF) by ensuring:
+Our database schema adheres to Third Normal Form (3NF):
 1. '''Atomic Values''' in all tables.
 2. Elimination of '''partial and transitive dependencies'''
 3. Effective use of relationships via '''foreign keys''' and '''composite primary keys''' for integrity and normalization. 
@@ -67,24 +66,24 @@ The schema eliminates transitive dependencies:
 * In `users`, `account_status_id` is a foreign key referencing `account_status`. No non-key attribute (e.g., `username`, `email`) depends on `account_status_id`.
 * Similarly, in `cocktails`, `category_id`and `difficulty_id` reference seperate tables, avoiding any transitive dependency within the table
 
-*For example, in the `users` table, the `account_status_id` links to the `account_status` table, ensuring that status information is maintained separately and not derived indirectly from another non-key attribute.
+*For example, in the `users` table, the `account_status_id` links to the `account_status` table, maintaining status information separately and not deriving it indirectly from another non-key attribute.
 *Similarly, the `cocktails` table references `categories` and `difficulty_levels` through foreign keys, avoiding any transitive dependency within the table.
 
 ==== 3. Relationships and Referential Integrity ====
-The schema effectively uses relationships to maintain referential integrity:
+The schema effectively uses relationships to preserve data consistency.
 * One-to-Many: Relationships such as `users` --> `cocktails` are managed through foreign keys.
-* Many-to-Many: Relationships like `user_badges`use linking tables with composite primary keys to ensure uniqueness and proper normalization.
+* Many-to-Many: Relationships like `user_badges` use linking tables with composite primary keys to impose peculiarity and proper normalization.
 
 ==== 4. Avoiding Redundancy ====
-Each table serves a unique purpose, avoiding data duplication:
+Each table serves a distinctive purpose, avoiding data duplication:
 * Tables like `categories`, `badges`, and `difficulty_levels` define unique data, avoiding redundancy.
 * Linking tables like `user_badges` and `cocktail_tags` manage **Many-to-Many** relationships effectively, avoiding data duplication.
 
 == Schema ==
 
-Our database schema defines tables with constraints, data types, and default values to enforce consistency. The choice of data types reflects practical considerations for storage and performance. For instance, `varchar(50)` is used for `username` to cap length without wasting storage, while `decimal(5,2)` ensures precise measurements in `cocktail_ingredients`. Constraints like `NOT NULL`, `UNIQUE`, and `DEFAULT` enforce business rules directly at the database level, minimizing the need for application-side validation. For example, the `DEFAULT CURRENT_TIMESTAMP` in `comments` automates timestamp handling.
+Our database schema defines tables with constraints, data types, and default values to provide consistency. The choice of data types reflects practical considerations for storage and performance. For instance, `varchar(50)` is used for `username` to cap length without wasting storage, while `decimal(5,2)` permits precise measurements in `cocktail_ingredients`. Constraints like `NOT NULL`, `UNIQUE`, and `DEFAULT` enforce business rules directly at the database level, minimizing the need for application-side validation. For example, the `DEFAULT CURRENT_TIMESTAMP` in `comments` automates timestamp handling.
 
-Primary and foreign keys define relationships, e.g., `cocktail_ingredients` uses composite primary keys (`cocktail_id`, `ingredient_id`) to ensure unique combinations. Cascading deletes in `comments` and `likes` automatically remove dependent records, maintaining data integrity. 
+Primary and foreign keys define relationships, e.g., `cocktail_ingredients` uses composite primary keys (`cocktail_id`, `ingredient_id`) to ensure unique combinations. Cascading deletes in `comments` and `likes` automatically remove dependent records, maintaining data solidity. 
 
 === Constraints and Data Types: ===
 <pre>
@@ -115,7 +114,7 @@ CREATE TABLE `cocktail_ingredients` (
 );
 </pre>
 
-This schema design emphasizes modularity and extensibility by ensuring efficient relationships, prevents duplication, and enforces consistency directly at the database level.
+This schema design emphasizes modularity and extensibility by having efficient relationships, preventing duplication, and forcing consistency directly at the database level.
 
 [https://github.com/jayb2302/Drinx/blob/master/database/sql/schema.sql Link to full Schema]
 
@@ -129,7 +128,7 @@ For a detailed explanation of how the `auto_tag_cocktail` trigger works, see the
 
 === `remove_uncategorized_tag` ===
 This trigger removes the "Uncategorized" tag from an ingredient once another tag has been assigned. 
-It ensures that when an ingredient gets a tag other than "Uncategorized", the default "Uncategorized" tag is removed.
+When an ingredient gets a tag other than "Uncategorized", this trigger removes the "Uncategorized" tag from that ingredient.
 
 <pre>
 DELIMITER //
@@ -196,7 +195,7 @@ DELIMITER ;
 </pre>
 
 == Views ==
-The database benefits from using views to centralize complex or frequently used query logic within the database, ensuring consistent results and reducing redundancy.
+The database benefits from using views to centralize complex or frequently used query logic within the database, providing consistent results and reducing redundancy.
 
 === `view_user_stats` ===
 Provides user statistics of total cocktails published, likes, and comments received whilst simplifying user data retrieval for profiles.
