@@ -1,77 +1,74 @@
 == Sitemap Explanation==
-The overall structure and navigation flow of Drinx, showing the relationships between key pages, features, and actions.
+This is the overall structure and navigation flow of Drinx, it's showing the relationships between key pages, features, and actions.
 
 === Homepage ===
-* '''Homepage (Start)''':
-** The entry point to the web application.
-** Provides three key options for non-logged-in-users:
-*** '''Login''': Opens the login page for user authentication.
-*** '''List of Cocktails''': Displays all Cocktail Recipes.
-*** '''About Page''': A short description about Drinx and features the '''Shake That''' button to get a random recipe.
+* '''Homepage (Start)''': 
+** Entry point for non-logged-in users with options:
+*** '''Login''': Opens the login page.
+*** '''List of Cocktails''': Displays all Recipes.
+*** '''About Page''': Describes Drinx and features the "Shake That" button for a random recipe.
 
 === Authentication ===
-* '''Login:'''** Directs users to either register for a new account or proceed to the home feed if login information is valid.
-* '''Register:''' If the registrationis successful, users are redirected to the login form.
+* '''Login:'''** Redirects to register if unsuccessful, or home page if successful.
+* '''Register:''' On success, users are sent to the login form.
 
 === Logged-in User Experience ===
-* '''Homepage (Feed)''': 
-** The main hub for logged-in users, offering:
+* '''Homepage (Feed)''':
+** Main hub for logged-in users:
 *** '''Control Panel''': Navigation to user-specific feature.
-*** '''Sticky Cocktail''': Shows sticky cocktail recipe ( visible if admin pins recipes ).
-*** '''Categories''': Displays cocktail categories for easier browsing.
-*** '''Clicking a Cocktail''': Redirects to the cocktail recipe view.
+*** '''Sticky Cocktail''': Sticky recipes.
+*** '''Categories''': Browse by cocktail categories.
+*** '''Clicking a Cocktail''': Opens recipe view.
 
-* '''Control-Panel'''
-** Accessible options for users:
-*** '''Share New Recipe''': User can upload new cocktail recipe.
-*** '''My Profile''': Redirects to the user's profile page.
+* '''Control-Panel''': 
+** User options:
+*** '''Share New Recipe''': Share a new cocktail.
+***'''My Profile''': View/edit/delete profile.
 *** '''Shake That''': Shuffles and displays a random recipe.
-*** '''Admin Dashboard''': (for admin only): Access to administrative tools.
+*** '''Admin Dashboard''': (Admin-only) Administrative tools.
 
 === Profile Management ===
-* '''Profile page''':
-** Displays user details and achievements.
-*** '''Edit Profile''': Users can edit profile information.
+* '''Profile page''': 
+** User details, recipes, and stats:
+*** '''Edit Profile''': Update profile info.
 *** '''Achievements''': 
-**** Displays earned badges. If no badges are earned yet, it shows: ''No badges earned yet.''
-**** Shows progress toward the next badge(e.g., ''4 more cocktails to become Shaker Rookie.'')
-*** '''Statistics''':
-**** Total Recipes: Count of recipies shared by the user.
-**** Likes Recieved: Total likes received on all recipes.
-**** Comments Recieved: Total comments received on all recipes.
-*** '''Socials''':
-**** Displaying links to connected social media accounts.
-**** If no social media links are added, it will show ''No Social media links added yet.''
+**** Shows badges earned and progress toward the next badge.
+*** '''Statistics''': 
+**** Total recipes, likes, and comments received.
+*** '''Socials''': 
+**** Display social media links if added.
+*** '''Followers''': 
+**** Number of followers and followings.
 
 === Sharinng New Recipe ===
-* '''Share New Recipe''':
+* '''Share New Recipe''': 
 ** Multi-step process:
-*** '''Add Recipe Details''': Upload Image, Title, description and select a category, difficulty level and preparation time.
-*** '''Add Ingredients''': Specify Ingredient name, quantity and units.
+*** '''Add Recipe Details''': : Image, title, description, category, difficulty, and time.
+*** '''Add Ingredients''': Ingredient name, quantity, and unit.
 *** '''Add Steps''': Define preperation steps.
 *** '''Submit''': Publish the recipe.
-** Admin users have an additional option to pin the recipe to the sticky cocktail section.
+** Admins can additionally pin recipes to the sticky cocktail section.
 
 === Cocktail Interaction ===
 * '''Cocktail Recipe View''':
-** Provides detailed information about the selected cocktail,
-** Interactive options:
-*** '''Add Comment''': Users can comment on recipes and reply to other comments.
-*** '''Like Cocktail''': Users can like the recipe.
+** Provides detailed information about the selected cocktail.
+** Interactive options for users:
+*** '''Add Comment''': Comment on recipes or reply to comments.
+*** '''Like Cocktail''': Like the recipe.
 
 === Random Cocktail Feature ===
 * '''Shake That''': 
-** Accessible from the control panel or the about page (for non-logged-in users.)
-** Shuffle through cocktail recipes stopping on a random recipe for inspiration.
+** Shuffles and displays a random recipe. Accessible from:
+*** Control Panel (logged-in users).
+*** About Page (non-logged-in users).
 
 === Admin Dashboard ===
-* '''Admin Controlls''':
-** Available if user is admin to manage website content:
-*** '''Manage Users''': Ban and suspend users. 
-*** '''Manage Tags''': Add, edit, move between tag category or delete tags.
+* '''Admin Controlls''': 
+** Tools for managing content (admin-only):
+*** '''Manage Users''': Change user’s account status. 
+*** '''Manage Tags''': Add, edit, reassign, or delete tags.
 *** '''Manage Ingredients''': 
-**** Uncategorized and categorized ingredient grouped by tags.
-**** Assign tags to ingredients.
-**** Delete ingredients (restricted if they are used in recipes).
-
+**** View categorized/uncategorized ingredients.
+**** Assign tags.
+**** Delete ingredients (restricted if used in recipes).
 View Sitemap: [[File:_Sitemap|center|_Sitemap|Drinx Sitemap]]
