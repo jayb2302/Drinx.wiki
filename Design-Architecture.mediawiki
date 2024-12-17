@@ -104,6 +104,8 @@ Controllers process HTTP requests, process logic and connect with services or vi
 └── UserController.php       # User profiles and settings
 </pre>
 
+See [[_Base-Controller|BaseController.php]] for more details on the BaseController class.
+
 === 🧬 2. Models ===
 ''Design Pattern: MVC'' <br />
 The models represent database entities.
@@ -123,6 +125,8 @@ The models represent database entities.
 ├── UserActivity.php         # Tracks user activity
 └── README.md                # Documentation
 </pre>
+
+See [[_User-Class|User.php]] & [[_Cocktail-Class|Cocktail.php]] for more details for these classes.
 
 === 🛠️ 3. Services ===
 ''Design Pattern: Service Layer'' <br />

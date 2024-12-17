@@ -1,0 +1,54 @@
+== BaseController ==
+This class sets up shared functionality for other controllers. It provides access to key services like authentication, user management, and cocktail management.
+It makes the code cleaner and more organized by centralizing common methods and properties.
+
+It loads the helper files ''dependencies.php''' and ''helpers.php'' so that everything needed is available right away. It uses a constructor to accept
+three optional services: `AuthService`, `UserService`, and `CocktailService`. If no service is provided, it defaults to `null`, which allows them 
+to be passed as null when creating an instance of the class.
+
+Extending `BaseController,` allows other controllers to automatically inherit access to these shared services, and avoid repetative 
+code as allowing consistency actross the application.
+
+'''Note''': This is a full version of the class. 
+<pre>
+<?php
+require_once __DIR__ . '/../config/dependencies.php';
+require_once __DIR__ . '/../helpers/helpers.php';
+class BaseController
+{
+    protected $authService;
+    protected $userService;
+    protected $cocktailService;
+
+    public function __construct(
+        ?AuthService $authService = null,
+        ?UserService $userService = null,
+        ?CocktailService $cocktailService = null,
+    ) {
+        $this->authService = $authService;
+        $this->userService = $userService;
+        $this->cocktailService = $cocktailService;
+    }
+}
+</pre>
+
+'''Usage''':
+<pre lang="php">
+class UserController extends BaseController
+{
+    private $imageService;
+    private $badgeService;
+
+    public function __construct(
+        AuthService $authService,
+        UserService $userService,
+        CocktailService $cocktailService,
+        ImageService $imageService,
+        BadgeService $badgeService
+    ) {
+        parent::__construct($authService, $userService, $cocktailService);
+        $this->imageService = $imageService;
+        $this->badgeService = $badgeService;
+    }
+}
+</pre>

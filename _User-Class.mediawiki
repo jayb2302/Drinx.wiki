@@ -1,0 +1,50 @@
+== User ==
+
+This class manages user data and actions. It defines properties for storing user details, and activity metrics.
+Getters and setters are used to access and modify user data. It has functionality to check account status 
+(`isActive()` `isSuspended()`, `isBanned()`) 
+and permissions for actions like adding and editing cocktails, commenting, and liking recipes.  
+
+'''Note''': This is a simplified version of the class for demonstration purposes. 
+<pre lang="php">
+class User 
+{
+	private $id;
+	private $username;
+	private $email;
+	private $password;
+	private $accountStatusId;
+	private $isAdmin;
+	private $followersCount;
+	private $followingCount;
+
+	// Getters and Setters
+	public function getId() { return $this->id; }
+	public function setId($id) { $this->id = $id; }
+
+	public function getUsername() { return $this->username; }
+	public function setUsername($username) { $this->username = $username; }
+
+	public function getEmail() { return $this->email; }
+	public function setEmail($email) { $this->email = $email; }
+
+	public function isAdmin() { return $this->isAdmin; }
+	public function setIsAdmin($isAdmin) { $this->isAdmin = $isAdmin; }
+
+	// Account Status Logic
+	public function isActive() { return $this->accountStatusId === 1; }
+	public function isSuspended() { return $this->accountStatusId === 2; }
+	public function isBanned() { return $this->accountStatusId === 3; }
+
+	// Permissions
+	public function canAddCocktail($cocktailUserId) {
+			return !$this->isSuspended() && ($this->id === $cocktailUserId || $this->isAdmin());
+	}
+
+	public function canEditCocktail($cocktailUserId) {
+			return !$this->isSuspended() && ($this->id === $cocktailUserId || $this->isAdmin());
+	}
+
+	public function canComment() { return !$this->isSuspended(); }
+}
+</pre>

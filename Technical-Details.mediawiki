@@ -52,11 +52,8 @@ DELIMITER ;
 </pre>
 
 The procedure takes a single input `ingredient_name` and begins by declaring a variable `existingIngredientId`that stores the ID if it already exist in the table. It then tries to retrieve the ID of the ingredient with the specified name and stores it in the `existingIngredientId` varible.
-
 If the ingredient does not already exist (i.e., existingIngredientId is NULL), the procedure inserts the new ingredient into the `ingredients`table and gets the newly generated `ingredient_id` using the `LAST_INSERT_ID()`function. Then inserts a record into the `ingredient_tags` table to assign the new ingredient with the 'Uncategorized' tag.
-
 If the ingredient already exists, the procedure checks wheter the imgrediemt is already associated with the 'Uncategorized' tag. If it doesn't exist, the procedure inserts a new record into the `ingredient_tags`table to create tis association.
-
 Using the `DELIMITER $$`and `Delimiter ;`statements is neccesary to change the default statement delimiter in MySQL and allows the procedure definition to have multiple statements seperated by semicolons. Doing that we ensure that the whole procedure gets treated as a single executable unit.
 
 == Auto-Tagging Cocktails ==
@@ -134,106 +131,4 @@ The auto-tagging feature streamlines the process for both users and admins:
 By automating this process, the system ensures a cleaner, more reliable tagging experience for everyone.
 == Auto-Tag Flowchart ==
 [[File:Autotag-Flowchart|center|_AutoTag-Flowchart|AutoTag Flowchart]]
-
-= deleteAccount function =
-As a part of the UserController class, we have a carefully designed method for deleting accounts.
-<pre>
-    public function deleteAccount($username)
-    {
-        if (!$this->authService->isLoggedIn()) {
-            redirect('login');
-        }
-        $username = sanitize($username);
-        if (empty($username)) {
-            $_SESSION['error'] = 'Invalid username provided.';
-            redirect('/');
-        }
-        $profileUser = $this->userService->getUserByUsername($username);
-        if (!$profileUser) {
-            $_SESSION['error'] = 'User not found.';
-            redirect('/');
-        }
-
-        $profileUserId = $profileUser->getId();
-        $userId = $_SESSION['user']['id'];
-        $isAdmin = $this->authService->isAdmin();
-
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $csrfToken = sanitize($_POST['csrf_token'] ?? '');
-            $password = sanitize($_POST['password']);
-            $deleteUserId = $isAdmin ? sanitize($_POST['delete_user_id'] ?? '') : $userId;
-
-            if (!validateCsrfToken($csrfToken)) {
-                $_SESSION['error'] = 'Invalid CSRF token.';
-                redirect("/profile/" . urlencode($username));
-            }
-
-            if ($deleteUserId != $profileUserId) {
-                $_SESSION['error'] = 'User does not match the current profile.';
-                redirect("/profile/" . urlencode($username));
-            }
-
-            if (
-                ($isAdmin && $this->userService->verifyPassword($userId, $password)) ||
-                (!$isAdmin && $this->userService->verifyPassword($userId, $password))
-            ) {
-                if ($this->userService->deleteUser($deleteUserId)) {
-                    if ($isAdmin) {
-                        setcookie('account_deleted_success', 'User account deleted successfully.', time() + 10, "/");
-                        redirect('/');
-                    } else {
-                        setcookie('account_deleted_success', 'Account deleted successfully.', time() + 10, "/");
-                        session_destroy(); // End session after deletion
-                        redirect('/');
-                    }
-                } else {
-                    $_SESSION['error'] = 'Failed to delete the account.';
-                }
-            } else {
-                $_SESSION['error'] = $isAdmin ? 'Admin password is incorrect.' : 'Incorrect password. Please try again.';
-            }
-        }
-        redirect('/profile/' . urlencode($username));
-    }
-</pre>
-
-* This function allows users and admins to delete accounts, in this case from the profile page of set user.
-* Users can delete their own account, whilst admins have the ability to banish any user from the platform.
-
-The method's chemistry is then completed with appropriate structure on the View layer
-<pre>
-      <?php if ($userId === $profileUserId or $authController->isAdmin()): ?>
-          <div class="delete-account-section">
-              <button id="deleteAccountButton" class="button-secondary">Delete Account</button>
-              <div id="deleteConfirmSection" style="display:none;">
-                  <p class="warning">Warning: This action will permanently delete the account and cannot be
-                      undone!</p>
-                  <form action="/profile/<?= urlencode($profile->getUsername()) ?>/delete" method="POST">
-                     <?= '<input type="hidden" name="csrf_token" value="' . htmlspecialchars(generateCsrfToken()) . '">' ?>
-                     <label for="password">
-                          <?= $authController->isAdmin() ? 'Admin Password' : 'Confirm Password' ?>:
-                     </label>
-                      <input type="password" name="password" required>
-                      <?php if ($authController->isAdmin()): ?>
-                          <input type="hidden" name="delete_user_id" value="<?= htmlspecialchars($profileUserId) ?>">
-                      <?php endif; ?>
-                      <button type="submit" class="confirm-delete">Confirm Deletion</button>
-                  </form>
-                  <?php if (isset($_SESSION['error'])): ?>
-                      <div class="alert alert-danger"><?= htmlspecialchars($_SESSION['error']); ?></div>
-                      <?php unset($_SESSION['error']); ?>
-                  <?php endif; ?>
-              </div>
-          </div>
-      <?php endif; ?>
-</pre>
-
-Access to delete account section provided for:
-* logged in users whose user_id matches the profile
-* Admins
-
-Additionally only Admins have access to the hidden input that holds the ID value of the viewed profile. This prevents users from manipulating that input and hereby potentially deleting other accounts. 
-
-'''Full logic of the method:''' [[File:_deleteAccount-method|center|_deleteAccount-method|deleteAccount]]
-
-
+= Something =
