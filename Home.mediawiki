@@ -1,7 +1,6 @@
 = 🏠 Drinx - Introduction =
-
 == 📂 Project Overview  ==
-'''Drinx''', is a cocktail library disguised as a social media platform. Here, people can be inspired by a collection of recipes served by the community.
+'''Drinx''', is a cocktail library disguised as a social media platform. People can be inspired by a collection of recipes served by the community.
 Users can share their recipes and give feedback on creations shared by others. 
 
 ===  ✨ Key Features === 
@@ -14,10 +13,23 @@ Users can share their recipes and give feedback on creations shared by others.
 ----
 
 === 🔄 Workflow ===
+==== Kanban Board ====
+We collaborate using Github Projects to manage tasks and track the process. We created issues, milestones and labels.
+* Project Board: Task were categorized and tracked in the [https://github.com/users/jayb2302/projects/2/views/1 project board].
+* Labels: Used for priotiizing and clarity.
+** Backend: Server-side tasks, PHP classes and database intergration.
+** Database: Database Design, SQL queries and related tasks.
+** Frontend: UI and frontend development tasks.
+** Security: Session handling, security and user authentication.
+** Report: Documentation and report writing.
+** Priority: Tasks labeled as ''High'', ''Medium'' or ''Low''.
+** feat: For new features.
+** fix: For bug fixes.
+** refactor: For code improvements.
 
-=== 🛤️ Branching Structure ===
+==== 🛤️ Branching Structure ====
 We follow this branching structure:
-* '''master''': The stable production branch.
+* '''master''': Stable production branch.
 * '''develop''': The branch where all features get merged before being released.
 * '''Feature branches''': Feature-specific branches, such as ''feature/login-page'' or ''feature/refactor-auth''.
 ----

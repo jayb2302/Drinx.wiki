@@ -1,24 +1,24 @@
 = 🏗️ Project Architecture =
 
 == 🥂 Shaking Up Drinx ==
-Just like making a cocktail, building Drinx required thoguhtfulness and precision. Every Layer of the app, 
-like every ingredient in a drink, plays a specific role perfectly. A solid base, the right ballance, and a clean finish 
-are all crucial to create something scalable, maintainable and enjoyable.
+Just like making a cocktail, building Drinx required thoguhtfulness and precision. Every Layer, 
+like every ingredient in a drink, plays a specific role. A solid base, the right ballance, and a clean finish 
+are important to create something scalable, maintainable and enjoyable.
 
 === ⭐️ The Base: MVC Pattern ===
-The base of any good cocktail is it's main ingredient, and for Drinx, it is the MVC Pattern:
+The base of a good cocktail is it's main ingredient, and for Drinx, it is the MVC Pattern, a key design pattern in Object-Oriented Programming.(''OOP''')
 * Models begin the core ingredient, define the sructure of the data and how the app interacts with it.
 * Views begin the garnish, precenting the app's output in a polished, user-friendly way.
 * Controllers is the mixologist, taking requests and directing them to the appropriate logic.
 
 === 🛠️ The Balance: Repository Pattern. ===
 A good cocktail depends on balance. The Repostiory Pattern provides that balance. It handles database 
-interactions, ensuring Controllers and Services focus on their own roles. Repositories keep the data flow clean and consistent,
+interactions, allowing Controllers and Services to focus on their own roles. Repositories keep the data flow clean and consistent,
 making it easier to test and maintain.
 
 === 🤝 The Shaker: Service Layer ===
-The Service Layer is the shaker of Drinx, blending everything together. Services handle the business logic, and manage 
-complex processes while Contollers focus on routing and Views focus on presentation. This modularity ensures that new features can 
+The Service Layer is the shaker of Drinx, blending everything together. It handles the business logic, and manages
+complex processes while ''Contollers'' focus on routing and ''Views'' focus on presentation. This modularity allows new features to 
 be added without unneccessary complexity.
 
 === 🌳 The Setup: Root Directory ===
@@ -34,7 +34,7 @@ A bartender's workspace must be well-organized, and so is the root directory of 
 </pre>
 
 === 🍹 The Bar Front: /public Directory ===
-Just like the bar front, The '''/public''' directory is the user-facing side. It serves up everything user interacts with, while keeping the backend operation hidden, much like the secret recipe stays behind the counter.
+Like the bar front, The '''/public''' directory is the user-facing side. Serving up everything user interacts with, keeping the backend operation hidden, just like the secret recipe stays behind the counter.
 
 <pre>
 /public
@@ -52,8 +52,8 @@ Just like the bar front, The '''/public''' directory is the user-facing side. It
 │   │   ├── /modules        # Additional modular JS files
 │   └── /sounds             # Audio files used in the application
 ├── /uploads                # Directory for user-uploaded files
-│   ├── /cocktails         # Uploaded cocktail images
-│   └── /users             # Uploaded user profile pictures
+│   ├── /cocktails          # Uploaded cocktail images
+│   └── /users              # Uploaded user profile pictures
 </pre>
 
 * The '''/public/assets''' folder organizes all static files:
@@ -61,15 +61,14 @@ Just like the bar front, The '''/public''' directory is the user-facing side. It
 ** JavaScript for interactive elements and functionality.
 ** Brand assets, such as logos and images.
 ** Sounds to make fun and annoying user experience.
-* The '''/uploads''': User-generated content:
-* The '''index.php''' is the main entry point for routing and serving public pages.
-* The '''logout.php''' file provides functionality to securely log users out of the system.
+*  '''/uploads''': User-generated content:
+*  '''index.php''' is the main entry point for routing and serving public pages.
+*  '''logout.php''' file provides functionality to securely log users out of the system.
 
-Isolating these public files from core logic, the architecture provides a secure and modular structure.
+Isolating public files from core logic, the architecture provides a secure and modular structure.
 
 == 📂 /app Directory ==
-The '''/app''' directory is the heart, housing all logic for handling requests, processing data 
-and rendering views.
+The '''/app''' directory is the heart, housing all logic for handling requests, processing data and rendering views.
 
 <pre>
 /app
@@ -86,7 +85,7 @@ and rendering views.
 
 === 🎮 1. Controllers  ===
 ''Design Pattern: MVC''<br />
-Controllers process HTTP requests, process logic and connect with services or views.
+Controllers process HTTP requests, logic and connect with services or views.
 
 <pre>
 /app/controllers
@@ -108,7 +107,7 @@ See [[_Base-Controller|BaseController.php]] for more details on the BaseControll
 
 === 🧬 2. Models ===
 ''Design Pattern: MVC'' <br />
-The models represent database entities.
+Models represent database entities.
 
 <pre>
 /app/models
@@ -130,7 +129,7 @@ See [[_User-Class|User.php]] & [[_Cocktail-Class|Cocktail.php]] for more details
 
 === 🛠️ 3. Services ===
 ''Design Pattern: Service Layer'' <br />
-The service layer contains the business logic of the application. It processes requests from the controller and interacts with repositories to fetch or manipulate data.
+The service layer contains the business logic of the application. It processes requests from the controller, interacting with repositories to fetch or manipulate data.
 
 <pre>
 /app/services
@@ -152,7 +151,7 @@ The service layer contains the business logic of the application. It processes r
 
 === 📦 4. Repositories ===
 ''Design Pattern: Repository''<br />
-Repositories manage data access by interacting with the database to perform CRUD operations. Controllers and services only focus on their specific tasks without dealing directly with database queries.
+Repositories manage data access by interacting with the database to perform CRUD operations. Controllers and services focus only on their specific tasks without dealing directly with database queries.
 
 <pre>
 /app/repositories
@@ -224,7 +223,7 @@ Stores app settings and initialization files
 </pre>
 
 === 🧰 7. Helpers ===
-The helpers contains utility functions and global constants that can be used throughout the app.
+Utility functions and global constants that can be used throughout the app.
 
 <pre>
 /app/helpers
@@ -255,8 +254,8 @@ User-uploaded files, such as cocktail images or user profile pictures, are store
 </pre>
 
 == 📝 Summary ==
-* '''Models''': Defines data entities.
-* '''Services''': Contain business logic and interact with repositories.
+* '''Models''': Defines data entities following OOP design.
+* '''Services''': Contain business logic and interact with repositories highlighting the use of OOP concepts.
 * '''Controllers''': Process incoming HTTP requests and delegate tasks to the service layer.
 * '''Repositories''': Manage data access operations (CRUD) for each entity.
 * '''Views''': Display the UI for the user to interact with.
@@ -264,6 +263,7 @@ User-uploaded files, such as cocktail images or user profile pictures, are store
 * '''Database''': SQL-related files (schema, triggers, seed data)
 * '''Helpers''': Contain utility functions and global constants.
 * '''Uploads''': Store user-uploaded files like images.
+* '''Object-Oriented Programming''': Using OOP, the MVC pattern keeps the code modular, reusable and organized.
 
 == Architecture Diagram ==
 [[File:Architecture-Diagram|center|_Architecture-Diagram|Architecture Diagram]]

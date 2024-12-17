@@ -1,61 +1,60 @@
 = 🔒 Security =
-
 == SQL injection ==
-To protect the Drinx platform from SQL injection, we implemented prepared statements for all database queries, assuring that user inputs are treated as data rather than executable code, preventing malicious injection.
+The Drinx platform uses prepared statements for all database queries, preventing SQL injection with treating user inputs as data, rather than executable code.
 ==== Preventive Measures ==== 
-The following is an example of this security initiative used for adding comments, such implementations have been utilized on all repositories.
+The following is an example of this security initiative used for adding comments, similar implementations have been used across all repositories.
 <pre>
-    public function addComment($userId, $cocktailId, $commentText, $parentCommentId = null)
-    {
-        try {
-            $sql = "INSERT INTO comments (user_id, cocktail_id, comment, parent_comment_id) 
-                    VALUES (:user_id, :cocktail_id, :comment, :parent_comment_id)";
-            $stmt = $this->db->prepare($sql);
-            $stmt->bindParam(':user_id', $userId);
-            $stmt->bindParam(':cocktail_id', $cocktailId);
-            $stmt->bindParam(':parent_comment_id', $parentCommentId);
-            $stmt->bindParam(':comment', $commentText);
+public function addComment($userId, $cocktailId, $commentText, $parentCommentId = null)
+{
+    try {
+        $sql = "INSERT INTO comments (user_id, cocktail_id, comment, parent_comment_id) 
+                VALUES (:user_id, :cocktail_id, :comment, :parent_comment_id)";
+        $stmt = $this->db->prepare($sql);
+        $stmt->bindParam(':user_id', $userId);
+        $stmt->bindParam(':cocktail_id', $cocktailId);
+        $stmt->bindParam(':parent_comment_id', $parentCommentId);
+        $stmt->bindParam(':comment', $commentText);
 
-            $result = $stmt->execute();
-            error_log("Comment Inserted: " . json_encode($stmt->errorInfo())); 
-            return $result;
-        } catch (PDOException $e) {
-            error_log("Database error: " . $e->getMessage());
-            return false;
-        }
+        $result = $stmt->execute();
+        error_log("Comment Inserted: " . json_encode($stmt->errorInfo())); 
+        return $result;
+    } catch (PDOException $e) {
+        error_log("Database error: " . $e->getMessage());
+        return false;
     }
+}
 </pre>
 
-This method ensures all input data is securely parameterized and cannot be misused in SQL queries.
+This method securely parameterized all input data, preventing misused in SQL queries.
 
 ==== Key Benefits ====
-
 * Prevents Malicious Inputs: Blocks attacks like ' OR '1'='1.
 * Data Security: Safeguards sensitive data and database integrity.
 With these measures in place, Drinx maintains a robust defense against SQL injection threats.
 
 == Wildcard Abuse ==
-To enure that security of Drinx, we did an informal testing with the help of a backend developer specializing in cybersecurity.
-While it was not a formal penetration test, this process simulated attacks to identify potential vulnerabilities in the system.
+To esnure the security of Drinx, we conducted informal testing with the help from a backend developer specializing in cybersecurity.
+Though it was not a formal penetration test, this process simulated attacks to identify potential vulnerabilities in our system.
 
 === Vulnerability Test ===
-During the testing, he identified a critical flaw in the search functionality by inputting unexpected data patterns, such as `%%%`. By visiting [https://drinx.info/search?query=%25%25%25 Example Vulnerability Test], he was able to access sensitive data that should have been restricted.
+During testing, a critical flaw was found in the search functionality by inputting unexpected data patterns, such as `%%%`. 
+Visiting [https://drinx.info/search?query=%25%25%25 "Example Vulnerability Test"], he was able to access sensitive data that should have been restricted.
 
 The exposed data was showing:
 * Personal details of 5 users.
 * The full list of cocktail records from the database.
 
 ==== Fixing the Issue ====
-To deal with the vulnerability, we added input sanitization to all search functionalities. Any data entered by users is cleaned up and doesn’t cause issues or expose sensitive information.
-
-We created a helper method `sanitizeQuery` to process all search inputs before using them in the application. What it does?:
+To resolve the vulnerability, we added input sanitization to all search functionalities. Users input is now cleaned up and doesn’t cause issues or expose sensitive information.
+A helper method `sanitizeQuery` now processes and cleans search inputs, preventing issues and protecting sensitive data.
 * Removes unnecessary spaces using `trim()`.
 * Strips out any HTML or JavaScript with `strip_tags()` to block potential exploits.
 * Escapes special characters using `htmlspecialchars()` to prevent them from being misused in SQL queries.
 * Limits input length to a default of 100 characters to stop overly long inputs.
 
 <pre>
-  function sanitizeQuery($query, $maxLength = 100) {
+function sanitizeQuery($query, $maxLength = 100) 
+{
     $sanitized = trim($query);
     $sanitized = strip_tags($sanitized);
     $sanitized = htmlspecialchars($sanitized, ENT_QUOTES, 'UTF-8');
@@ -65,14 +64,15 @@ We created a helper method `sanitizeQuery` to process all search inputs before u
     }
 
     return $sanitized;
-  }
+}
 </pre>
 
 ==== Controller Updates ====
-We added the `sanitizeQuery` function to all search-related methods in the controllers. 
+The `sanitizeQuery` function was added to all search-related methods in the controllers. 
 '''SearchController:'''
 <pre>
-public function search() {
+public function search() 
+{
     $query = $_GET['query'] ?? '';
     $sanitizedQuery = sanitizeQuery($query);
 
@@ -86,7 +86,7 @@ public function search() {
 </pre>
 
 ==== Database Query Sanitization ====
-In addition to sanitizing inputs, we updated the `CocktailService` to escape wildcard characters (`%`, `_`) in SQL queries. It prevents users from using unintended wildcards.
+In addition to input sanitization, we updated the `CocktailService` to escape wildcard characters (`%`, `_`) in SQL queries. Preventing users from using unintended wildcards.
 
 <pre>
 public function searchCocktails($query) {
@@ -110,27 +110,28 @@ To protect the platform against Cross-Site Scripting (XSS) attacks, we sanitize 
 
 === Preventive Measures ===
 
-We make sure user inputs are safe by using the PHP function htmlspecialchars() throughout the application.
-The function converts special characters (e.g., <, >, &, ") into HTML entities, preventing them from being interpreted as executable code in the browser. This prevents potentially harmful input, such as the following from being executed and displays them as text instead.
-<pre><script>alert('XSS')</script></pre>
+We use the PHP function `htmlspecialchars()` to convert special special characters (e.g., <, >, &, ") into HTML entities. This stops potential harmful input from being executed as code in the browser and displays it as plain text instead.
+<pre>
+<script>alert('XSS')</script>
+</pre>
 
-==== Example 1: Comments ====
+==== 1: Comments ====
 
-<pre> <p><?= htmlspecialchars($comment->getCommentText() ?? 'No comment text available') ?></p> </pre>
+<pre> 
+<p><?= htmlspecialchars($comment->getCommentText() ?? 'No comment text available') ?></p> 
+</pre>
 
-==== Example 2: User Profile ====
+==== 2: User Profile ====
 
 <pre> <span class="bio-content"> <?= htmlspecialchars($profile->getBio() ?? 'This user has not set a bio yet.'); ?> </span> </pre>
 
 ==== Neutralizes Malicious Inputs: ====
-
 * Prevents "script" and other harmful tags from being executed.
 * Protects User Data: Ensures a safe experience for all users.
 
 == Security Enhancements ==
 To protect the application further:
-* '''CSRF Tokens:''' CSRF protection is implemented by including a unique token in every form and AJAX request. Here's how it's used:
-**Token Generation**: A unique token is generated and stored in the user's session.
+* '''CSRF Tokens:''' Unique token are generated, stored in user session, and included in forms an AJAX requestsþ The server validates the token against the session on form submission.
 **Form Inclusion**: Each form includes a hidden input field with the CSRF token:
     <pre>
     <form action="/login" method="POST">
@@ -138,7 +139,7 @@ To protect the application further:
         <!-- Other form fields -->
     </form>
     </pre>
-*Validation on Submission: When the form is submitted, the server retrieves the CSRF token from the form and compares it to the session-stored token. If the tokens do not match, the request is rejected.
+*Validation on Submission: When form is submitted, the server retrieves the CSRF token from the form and compares it to the session-stored token. If the tokens do not match, the request is rejected.
 <pre>
   public function authenticate()
    {
@@ -170,7 +171,7 @@ To protect the application further:
       }
   });
 </pre>
-*Dynamic Updates Tokens are updated dynamically when needed, and all input fields in the application are updated to reflect the latest token:
+*Dynamic Updates Tokens are updated dynamically when needed, and all input fields are updated to reflect the latest token:
 <pre>
   function updateCsrfToken(newToken) {
       if (newToken) {
@@ -229,41 +230,33 @@ $_SESSION['last_activity'] = time();
 
 * '''Logout:''' Sessions are destroyed after logout using logout method from the '''AuthController class''':
 <pre>
-    public function logout()
-    {
-        setcookie('logout_success', 'You have been logged out successfully.', time() + 10, "/");
-        session_destroy();
-        if (ini_get("session.use_cookies")) {
-            $params = session_get_cookie_params();
-            setcookie(
-                session_name(),
-                '',
-                time() - 42000,
-                $params["path"],
-                $params["domain"],
-                $params["secure"],
-                $params["httponly"]
-            );
-        }
-        session_start();
-        $_SESSION['success'] = $_SESSION['temp_success'];
-        unset($_SESSION['temp_success']); // Remove the temporary session
-        header("Location: /");
-        exit();
+public function logout()
+{
+    setcookie('logout_success', 'You have been logged out successfully.', time() + 10, "/");
+    session_destroy();
+    if (ini_get("session.use_cookies")) {
+        $params = session_get_cookie_params();
+        setcookie(
+            session_name(),
+            '',
+            time() - 42000,
+            $params["path"],
+            $params["domain"],
+            $params["secure"],
+            $params["httponly"]
+        );
     }
+    session_start();
+    $_SESSION['success'] = $_SESSION['temp_success'];
+    unset($_SESSION['temp_success']); // Remove the temporary session
+    header("Location: /");
+    exit();
+}
 </pre>
 
-The sessions are then used for example in the '''Service''' layer for authentication and tracking their role, and then called in the '''Controller''' layer for the application logic .
+Sessions are then used in the '''Service''' layer for authentication and tracking their role, then called in the '''Controller''' layer for the application logic .
 <pre>
- public function isLoggedIn()
-    {
-        return isset($_SESSION['user']['id']);
-    }
-
- public function isAdmin(): int
-    {
-        return $this->isLoggedIn() && $_SESSION['user']['is_admin'] === 1;
-    }
-
+public function isLoggedIn() { return isset($_SESSION['user']['id']); } 
+public function isAdmin(): int { return $this->isLoggedIn() && $_SESSION['user']['is_admin'] === 1; }
 </pre>
 

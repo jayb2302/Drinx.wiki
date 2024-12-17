@@ -1,11 +1,5 @@
 = Auto-Tagging Feature =
-
-The auto-tagging feature automatically assigns tags to cocktail recipes based on their ingredients. This ensures consistent and meaningful tagging without requiring users to select tags manually.
-
-* Every ingredient in the database is linked to a tag.
-* When a user adds a cocktail recipe, the system checks the ingredients and applies the appropriate tags automatically.
-* If a user adds a new ingredient that isn’t already in the database, it is assigned the "Uncategorized" tag. This new ingredient appears in the admin dashboard, where an admin can review and assign it to the correct tag.
-
+The auto-tagging feature automatically assigns tags to cocktail recipes based on their ingredients. 
 This prevents users from applying arbitrary tags and maintains an organized tagging process.
 
 == Adding a New Ingredient ==
@@ -51,10 +45,10 @@ END$$
 DELIMITER ;
 </pre>
 
-The procedure takes a single input `ingredient_name` and begins by declaring a variable `existingIngredientId`that stores the ID if it already exist in the table. It then tries to retrieve the ID of the ingredient with the specified name and stores it in the `existingIngredientId` varible.
-If the ingredient does not already exist (i.e., existingIngredientId is NULL), the procedure inserts the new ingredient into the `ingredients`table and gets the newly generated `ingredient_id` using the `LAST_INSERT_ID()`function. Then inserts a record into the `ingredient_tags` table to assign the new ingredient with the 'Uncategorized' tag.
-If the ingredient already exists, the procedure checks wheter the imgrediemt is already associated with the 'Uncategorized' tag. If it doesn't exist, the procedure inserts a new record into the `ingredient_tags`table to create tis association.
-Using the `DELIMITER $$`and `Delimiter ;`statements is neccesary to change the default statement delimiter in MySQL and allows the procedure definition to have multiple statements seperated by semicolons. Doing that we ensure that the whole procedure gets treated as a single executable unit.
+The procedure starts by declaring a variable `existingIngredientId` to store the ID of the given `ingredient_name`. 
+If the ingredient exist, its ID is retrived. If not, a new record is inserted into the `ingredients`table, and the ID is fetched using `LAST_INSERT_ID()`.
+The new ingredient is then assigned the ''Uncategorized'' tag. If the ingredient already exists, the procedure checks for its association with the ''Uncategorized'' tag and inserts it if missing.
+The `DELIMITER $$` and `Delimiter ;` statements allow defining multiple statements as a single executable unit in MySQL.
 
 == Auto-Tagging Cocktails ==
 When a cocktail recipe is created or updated:
@@ -88,13 +82,10 @@ BEGIN
 END
 </pre>
 
-The first action within the trigger is to insert a record into the `trigger_debug`table which we used to log the details of the execution. The `SELECT`statement  retrives the `tag_id` from the `ingredient_tags` table where the `ingredient_id` matches the `NEW.ingredient_id` That New keyword refers to the new row that is inserted or updated in the table that trigger is associated with.
-
-Then we check if there is no existing record in the `cocktail_tags` table that matches the `NEW.cocktail_id`and any `tag_id` associated with the `NEW.ingredient_id`. We do that using an `IF NOT EXISTS` condition with a subquery. The subquery selects `tag_id`values from the `ingredient_tags` table where the `ingredient_id` matches the `NEW.ingredient_id`.
-
-If there is no matching record found in the `cocktail_tags` table. the trigger proceeds to insert a new record into the `cocktail_tags` table. The `INSERT INTO cocktail_tags` statement inserts the `cocktail_id`and `tag_id`values, which are again obtained using a `SELECT`statement from the `ingredient_tags`table where the `ingredient_id` maches the `NEW.ingredient_id`.
-
-The trigger ensures that whenever a specified event happens, the relevant `cocktail_id`and `tag_id`associations are logged and maintained int the `cocktai_tags`table, preventing any duplicate entries.
+The trigger begins by logging execution details into the `trigger_debug` table. Then it retrives the `tag_id` from the `ingredient_tags`table where the `ingredient_id` matches the `NEW.ingredient_id`. 
+Using an `IF NOT EXISTS` condition with a subquery, the trigger checks whether the `cocktail_tags` table already has a record linkin the `NEW.cocktail_id` and any `tag_id` for the `NEW.ingredient_id`.
+If no match is found, it inserts a new record into the `cocktail_tags` with the `cocktail_id` and `tag_id` from the `ingredient_tags` table.
+This makes sure that `cocktail_id` and `tag_id` associations are maintained without duplicates whenever the trigger executes.
 
 == Removing the "Uncategorized" Tag ==
 Once an admin assigns the correct tag to an ingredient:
@@ -117,115 +108,110 @@ BEGIN
 END
 </pre>
 
-The trigger first checks if a specific condition is met using an `IF EXIST`statement. It checks whether there is a record in the `ingredient_tags`table where the `ingredient_id`matches `NEW.ingredient_id`and that the `tag_id`corresponds to the 'Uncategorized' 
-
-The subquery retrieves the `tag_id`for the 'Uncategorized' tag. If the condition is met (i.e., such record exists), the trigger deletes the record from the `ingredient_tags`table. `DELETE FROM ingredient_tags` removes the record where `ingredient_id` matches `NEW.ingredient_id` and the `tag_id` is the one associated with the 'Uncategorized' tag.
-
-The trigger ensures that whenever a tag is assigned to an ingredient, the 'Uncategorized' tag is remove to prevent dublicate or conflicting tags and maintining a clean and organized database. When the admin assigns a proper tag to an ingredient, the system automatically updates the records to reflect the change and removes the placeholder tag.
+The trigger checks if a record exist in the `ingredient_tags` table where the `ingredient_id` and the `tag_id` corresponds to ''Uncategorized''. 
+If found, it deletes the record to prevent conflicting or duplicate tags. This keeps the database clean by automatically removing the ''Uncategorized'' tag when a proper tag is assigned to an ingredient.
 
 The auto-tagging feature streamlines the process for both users and admins:
 * Users can focus on creating recipes without worrying about tags.
 * Tags stay consistent and meaningful since they are tied to ingredients.
 * Admins can easily manage new ingredients and assign appropriate tags to keep the database organized.
 
-By automating this process, the system ensures a cleaner, more reliable tagging experience for everyone.
+Automating this process, the system provides a cleaner and more reliable tagging experience for everyone.
 == Auto-Tag Flowchart ==
 [[File:Autotag-Flowchart|center|_AutoTag-Flowchart|AutoTag Flowchart]]
-= deleteAccount method =
+
+= `deleteAccount` method =
 
 This is how user deletion is handled:
 <pre>
-    public function deleteAccount($username)
-    {
-        if (!$this->authService->isLoggedIn()) {
-            redirect('login');
+public function deleteAccount($username)
+{
+    if (!$this->authService->isLoggedIn()) {
+        redirect('login');
+    }
+
+    $username = sanitize($username);
+    if (empty($username)) {
+        $_SESSION['error'] = 'Invalid username provided.';
+        redirect('/');
+    }
+
+    $profileUser = $this->userService->getUserByUsername($username);
+    if (!$profileUser) {
+        $_SESSION['error'] = 'User not found.';
+        redirect('/');
+    }
+
+    $profileUserId = $profileUser->getId();
+    $userId = $_SESSION['user']['id'];
+    $isAdmin = $this->authService->isAdmin();
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $csrfToken = sanitize($_POST['csrf_token'] ?? '');
+        $password = sanitize($_POST['password']);
+        $deleteUserId = $isAdmin ? sanitize($_POST['delete_user_id'] ?? '') : $userId;
+
+        if (!validateCsrfToken($csrfToken)) {
+            $_SESSION['error'] = 'Invalid CSRF token.';
+            redirect("/profile/" . urlencode($username));
         }
 
-        $username = sanitize($username);
-        if (empty($username)) {
-            $_SESSION['error'] = 'Invalid username provided.';
-            redirect('/');
+        if ($deleteUserId != $profileUserId) {
+            $_SESSION['error'] = 'User does not match the current profile.';
+            redirect("/profile/" . urlencode($username));
         }
 
-        $profileUser = $this->userService->getUserByUsername($username);
-        if (!$profileUser) {
-            $_SESSION['error'] = 'User not found.';
-            redirect('/');
-        }
-
-        $profileUserId = $profileUser->getId();
-        $userId = $_SESSION['user']['id'];
-        $isAdmin = $this->authService->isAdmin();
-
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $csrfToken = sanitize($_POST['csrf_token'] ?? '');
-            $password = sanitize($_POST['password']);
-            $deleteUserId = $isAdmin ? sanitize($_POST['delete_user_id'] ?? '') : $userId;
-
-            if (!validateCsrfToken($csrfToken)) {
-                $_SESSION['error'] = 'Invalid CSRF token.';
-                redirect("/profile/" . urlencode($username));
-            }
-
-            if ($deleteUserId != $profileUserId) {
-                $_SESSION['error'] = 'User does not match the current profile.';
-                redirect("/profile/" . urlencode($username));
-            }
-
-            if (
-                ($isAdmin && $this->userService->verifyPassword($userId, $password)) ||
-                (!$isAdmin && $this->userService->verifyPassword($userId, $password))
-            ) {
-                if ($this->userService->deleteUser($deleteUserId)) {
-                    if ($isAdmin) {
-                        setcookie('account_deleted_success', 'User account deleted successfully.', time() + 10, "/");
-                        redirect('/');
-                    } else {
-                        setcookie('account_deleted_success', 'Account deleted successfully.', time() + 10, "/");
-                        session_destroy(); // End session after deletion
-                        redirect('/');
-                    }
+        if (
+            ($isAdmin && $this->userService->verifyPassword($userId, $password)) ||
+            (!$isAdmin && $this->userService->verifyPassword($userId, $password))
+        ) {
+            if ($this->userService->deleteUser($deleteUserId)) {
+                if ($isAdmin) {
+                    setcookie('account_deleted_success', 'User account deleted successfully.', time() + 10, "/");
+                    redirect('/');
                 } else {
-                    $_SESSION['error'] = 'Failed to delete the account.';
+                    setcookie('account_deleted_success', 'Account deleted successfully.', time() + 10, "/");
+                    session_destroy(); // End session after deletion
+                    redirect('/');
                 }
             } else {
-                $_SESSION['error'] = $isAdmin ? 'Admin password is incorrect.' : 'Incorrect password. Please try again.';
+                $_SESSION['error'] = 'Failed to delete the account.';
             }
+        } else {
+            $_SESSION['error'] = $isAdmin ? 'Admin password is incorrect.' : 'Incorrect password. Please try again.';
         }
-
-        redirect('/profile/' . urlencode($username));
     }
-</pre>
-This method enables users to delete their own accounts from profiles while admins are able to banish any account from the platform using the same delete account section on users' profiles.
 
-The method is used along with the '''profile.php''' on the '''views''' layer. 
-<pre>
-      <?php if ($userId === $profileUserId or $authController->isAdmin()): ?>
-          <div class="delete-account-section">
-              <button id="deleteAccountButton" class="button-secondary">Delete Account</button>
-              <div id="deleteConfirmSection" style="display:none;">
-                 <p class="warning">Warning: This action will permanently delete the account and cannot be
-                     undone!</p>
-                  <form action="/profile/<?= urlencode($profile->getUsername()) ?>/delete" method="POST">
-                      <?= '<input type="hidden" name="csrf_token" value="' . htmlspecialchars(generateCsrfToken()) . '">' ?>
-                      <label for="password">
-                          <?= $authController->isAdmin() ? 'Admin Password' : 'Confirm Password' ?>:
-                      </label>
-                      <input type="password" name="password" required>
-                      <?php if ($authController->isAdmin()): ?>
-                          <input type="hidden" name="delete_user_id" value="<?= htmlspecialchars($profileUserId) ?>">
-                      <?php endif; ?>
-                      <button type="submit" class="confirm-delete">Confirm Deletion</button>
-                  </form>
-                  <?php if (isset($_SESSION['error'])): ?>
-                      <div class="alert alert-danger"><?= htmlspecialchars($_SESSION['error']); ?></div>
-                      <?php unset($_SESSION['error']); ?>
-                  <?php endif; ?>
-              </div>
-          </div>
-      <?php endif; ?>
+    redirect('/profile/' . urlencode($username));
+}
 </pre>
-* Grants delete section access only to owners of the profile and admins.
-* Features profileUserId as a value in an hidden input, and this hidden input is on client-side when admin is viewing the user's profile.
+
+Users can delete their own accounts from their profiles, while admins can remove any account using the same delete account section.
+The method works with the '''profile.php''' in the '''views''' layer. 
+<pre>
+<?php if ($userId === $profileUserId or $authController->isAdmin()): ?>
+    <div class="delete-account-section">
+        <button id="deleteAccountButton" class="button-secondary">Delete Account</button>
+        <div id="deleteConfirmSection" style="display:none;">
+            <p class="warning">Warning: This action will permanently delete the account and cannot be undone!</p>
+            <form action="/profile/<?= urlencode($profile->getUsername()) ?>/delete" method="POST">
+                <?= '<input type="hidden" name="csrf_token" value="' . htmlspecialchars(generateCsrfToken()) . '">' ?>
+                <label for="password"> <?= $authController->isAdmin() ? 'Admin Password' : 'Confirm Password' ?>: </label>
+                <input type="password" name="password" required>
+                <?php if ($authController->isAdmin()): ?>
+                    <input type="hidden" name="delete_user_id" value="<?= htmlspecialchars($profileUserId) ?>">
+                <?php endif; ?>
+                <button type="submit" class="confirm-delete">Confirm Deletion</button>
+            </form>
+            <?php if (isset($_SESSION['error'])): ?>
+                <div class="alert alert-danger"><?= htmlspecialchars($_SESSION['error']); ?></div>
+                <?php unset($_SESSION['error']); ?>
+            <?php endif; ?>
+        </div>
+    </div>
+<?php endif; ?>
+</pre>
+* Access to the delete section is restricted to profile owners and admins.
+* Includes profileUserId as a hidden input on client-side, visible when admin views a user's profile.
 
 View Flowchart: [[File:_deleteAccount-Flowchart|center|_deleteAccount-Flowchart|deleteAccount-Flowchart]]

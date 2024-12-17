@@ -1,6 +1,5 @@
 == Sitemap Explanation==
-
-This is the overall structure and navigation flow of Drinx, it's showing the relationships between key pages, features, and actions.
+The overall structure and navigation flow of Drinx, showing the relationships between key pages, features, and actions.
 
 === Homepage ===
 * '''Homepage (Start)''':
@@ -27,8 +26,7 @@ This is the overall structure and navigation flow of Drinx, it's showing the rel
 *** '''Share New Recipe''': User can upload new cocktail recipe.
 *** '''My Profile''': Redirects to the user's profile page.
 *** '''Shake That''': Shuffles and displays a random recipe.
-*** '''Admin Dashboard''': (for admin users only): Access to administrative tools.
-
+*** '''Admin Dashboard''': (for admin only): Access to administrative tools.
 
 === Profile Management ===
 * '''Profile page''':
