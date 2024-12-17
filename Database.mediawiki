@@ -8,7 +8,7 @@ The schema integrates further implementations such as views and triggers, enhanc
 
 The ER-diagram is meant to ensure entry-level overview and assure readability of all the Entities and their relations, which are implemented in the database.
 
-Traditionally, some tables like junction tables are not presented with much detail in such a diagram. We have chosen to distinguish between relations and associative entities as we want to establish clarity of what the structure and hierarchy entails.
+We have chosen to distinguish between relations and associative entities as we want to establish clarity of what the structure and hierarchy entails.
 
 For example:
 `users` have 1-to-1 relation to `user_profiles`. `user_profile` has |1-to-many| relation to `user_social_links` associative entity, and this `social_platforms` entity has a 1-to-many relation with that associative entity.
