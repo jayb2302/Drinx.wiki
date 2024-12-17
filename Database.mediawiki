@@ -36,12 +36,15 @@ Full diagram: [[File:_ER-Diagram|center|_ER-Diagram|ER Diagram]]
 
 
 == RDM == 
+It is at the Relational Data Model where the harmonizing ingredients get stirred into what ER-diagram evokes.
+The entities and attributes are organized and displayed as tables and fields with defined data types.
+With the introduction of foreign keys, we see the importance of two main ingredients, and how they shape and define how other ingredients are meant to mix with each other, '''user_id''' and '''cocktail_id'''.
 
 === Normalization ===
 Our database schema adheres to Third Normal Form (3NF) by ensuring:
 1. '''Atomic Values''' in all tables.
 2. Elimination of '''partial and transitive dependencies'''
-3. Effective use of relationships via '''foreign keys''' and '''composite primary keys''' for intergrity and normalization. 
+3. Effective use of relationships via '''foreign keys''' and '''composite primary keys''' for integrity and normalization. 
 
 ==== 1. First and Second Normal Forms ====
 '''1NF:'''
@@ -53,7 +56,7 @@ All tables are in 1NF, as:
 '''2NF:'''
 The schema also satisfies 2NF:
 * Non-key attributes are fully dependent on the primary key.
-* In tables with composite keys (e.g., `cocktail_ingredients`), atributes depend on the entire key, not a part of it
+* In tables with composite keys (e.g., `cocktail_ingredients`), attributes depend on the entire key, not a part of it
 
 
 ==== 2. Third Normal Form ====
@@ -64,12 +67,12 @@ The schema eliminates transitive dependencies:
 *For example, in the `users` table, the `account_status_id` links to the `account_status` table, ensuring that status information is maintained separately and not derived indirectly from another non-key attribute.
 *Similarly, the `cocktails` table references `categories` and `difficulty_levels` through foreign keys, avoiding any transitive dependency within the table.
 
-==== 3. Relationships and Referential Intergrity ====
+==== 3. Relationships and Referential Integrity ====
 The schema effectively uses relationships to maintain referential integrity:
 * One-to-Many: Relationships such as `users` --> `cocktails` are managed through foreign keys.
 * Many-to-Many: Relationships like `user_badges`use linking tables with composite primary keys to ensure uniqueness and proper normalization.
 
-==== 4. Avouding Redundancy ====
+==== 4. Avoiding Redundancy ====
 Each table serves a unique purpose, avoiding data duplication:
 * Tables like `categories`, `badges`, and `difficulty_levels` define unique data, avoiding redundancy.
 * Linking tables like `user_badges` and `cocktail_tags` manage **Many-to-Many** relationships effectively, avoiding data duplication.
